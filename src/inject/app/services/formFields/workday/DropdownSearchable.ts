@@ -2,7 +2,7 @@ import { AnswerValueBackupStrings } from '../../../MoreInfoPopup/AnswerDisplay/A
 
 import { sleep } from '@src/shared/utils/async'
 import fieldFillerQueue from '@src/shared/utils/fieldFillerQueue'
-import { getElement, waitForElement } from '@src/shared/utils/getElements'
+import { getElement, getElements, waitForElement } from '@src/shared/utils/getElements'
 import { scrollBack } from '@src/shared/utils/scroll'
 import { Answer } from '@src/shared/utils/types'
 import { AnswerValueMethods } from '../baseFormInput'
@@ -90,7 +90,7 @@ export class DropdownSearchable extends WorkdayBaseInput<
     return [
       './/body',
       "/div[@data-automation-widget='wd-popup']",
-      `[//div[@data-associated-widget='${this.dropdownId}']]`,
+      `[.//div[@data-associated-widget='${this.dropdownId}']]`,
     ].join('')
   }
 
@@ -149,6 +149,8 @@ export class DropdownSearchable extends WorkdayBaseInput<
    */
   async fill(): Promise<void> {
     await fieldFillerQueue.enqueue(async () => {
+      const hasUserValue = () => !!this.currentValue()?.trim() || !!(this.inputElement as HTMLInputElement)?.value?.trim()
+      if (hasUserValue()) return
       await scrollBack(async () => {
         const answers = await this.answer()
         const answerValues = answers
@@ -157,6 +159,7 @@ export class DropdownSearchable extends WorkdayBaseInput<
         if (answerValues.length > 0) {
           const answerList = structuredClone(answerValues)
           await sleep(500)
+          if (hasUserValue()) return
           while (answerList.length > 0) {
             const answer = answerList.shift()
             // search for answer
@@ -173,22 +176,20 @@ export class DropdownSearchable extends WorkdayBaseInput<
             if (el && this.isFilled(el.innerText, answerValues)) {
               break
             }
-            // if there are multiple matches, click the first one.
+            // Only select an unambiguous option matching the profile answer.
             const dropdownElement = await this.dropdownElement()
-            const firstChoice =
-              dropdownElement &&
-              getElement(
+            const options = dropdownElement ? getElements(
                 dropdownElement,
                 ".//div[@data-automation-id='promptOption']"
-              )
-            if (firstChoice) {
-              console.log('firstChoice');
-              
-              firstChoice.click()
+              ) : []
+            const normalizeOption = (text: string) => text.trim().replace(/\s+/g, ' ').toLowerCase()
+            const matches = options.filter(option => normalizeOption(option.textContent || '') === normalizeOption(answer))
+            if (matches.length === 1) {
+              matches[0].click()
               break
             }
           }
-          this.closeDropdown() // asynchronously
+          await this.closeDropdown()
         }
       })
     })

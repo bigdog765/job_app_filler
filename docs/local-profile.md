@@ -7,6 +7,8 @@ display; Clear empties the buffer. The last 300 events remain in memory while th
 page is open and reset on reload. Events also appear in Chrome's developer console
 with the `[Job App Filler]` prefix. Profile values and raw error details are omitted.
 A completed fill routine does not necessarily mean a field was filled.
+Lookup messages include the website's field label, section, and field type so
+that a skipped match can be compared with profile aliases and section scopes.
 
 Copy `profile.example.json` to `profile.local.json` and enter your answers. Keep
 IDs unique and stable when editing or reordering entries. Personal profiles are
@@ -49,6 +51,11 @@ Run `npm start` for watch builds or `npx webpack --config webpack.prod.js` for a
 single production build, then reload the unpacked extension and refresh the
 application page. The file is read at build time; watch mode tracks edits and
 creation/removal. The popup reports the profile loaded by the current page.
+If the developer console reports that the extension bridge did not respond,
+reload the unpacked extension and refresh the application page. An already-open
+page keeps its loaded scripts and profile until refreshed. Failed fill tasks now
+settle as errors so subsequent fields can continue; unavailable bridges leave
+those fields unchanged.
 Built bundles contain personal values: do not share a personal build or release
 ZIP. Use a checkout without `profile.local.json` for public builds.
 

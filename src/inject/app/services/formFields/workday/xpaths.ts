@@ -4,6 +4,11 @@ export const xpaths = {
     `[starts-with(@data-automation-id, 'formField-')]`,
     `[.//input[@type='text']]`,
     `[not(.//*[@aria-haspopup])]`,
+    // Searchable prompts and date parts also contain text inputs. Their own
+    // adapters must register them, rather than the first plain-text scan.
+    `[not(.//*[@data-automation-id='multiSelectContainer'])]`,
+    `[not(.//input[@role='combobox'])]`,
+    `[not(.//input[@aria-label='Month' or @aria-label='Day' or @aria-label='Year'])]`,
   ].join(''),
   MULTI_CHECKBOX: [
     './/div',

@@ -1,10 +1,12 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const loadTs = require('./helpers/loadTs.cjs')
+const { BridgeTimeoutError } = require('./helpers/bridge.cjs')()
 
 test('autofill runs after construction, without a widget, and reports completion', async () => {
   const events = []
   const { startAutofill } = loadTs('src/inject/app/services/startAutofill.ts', {
+    '@src/shared/utils/crossContextCommunication/client': { BridgeTimeoutError },
     './contentScriptApi': { contentScriptAPI: { send: async (_, data) => events.push(data.event) } },
   })
   let initialized = false
@@ -20,6 +22,7 @@ test('autofill runs after construction, without a widget, and reports completion
 test('autofill failures are reported without exposing raw errors or rejecting initialization', async () => {
   const events = []
   const { startAutofill } = loadTs('src/inject/app/services/startAutofill.ts', {
+    '@src/shared/utils/crossContextCommunication/client': { BridgeTimeoutError },
     './contentScriptApi': { contentScriptAPI: { send: async (_, data) => events.push(data) } },
   })
   await startAutofill({ async fill() { throw new Error('private details') } })

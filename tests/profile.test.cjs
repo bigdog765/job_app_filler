@@ -85,3 +85,19 @@ test('answer service and content bridge use profile only and never touch Chrome 
   assert.deepEqual(status, { ready: true, entryCount: 1, errors: [] })
   assert.ok(!JSON.stringify(status).includes('Ada'))
 })
+
+test('lookup diagnostics identify mismatched field metadata without logging answers or extra request data', () => {
+  const logs = []
+  const service = loadTs('src/contentScript/utils/storage/answerService.ts', {
+    'local-profile': { data: { entries: [entry({ value: 'PRIVATE ANSWER' })] }, error: null },
+    './profileResolver': resolver,
+    '../../executionLog': { logEvent: message => logs.push(message) },
+  })
+  service.getAnswers(field({ fieldName: 'Employer Name', section: 'Work Experience 2', value: 'PRIVATE REQUEST' }))
+  assert.match(logs.at(-1), /no-match.*Field="Employer Name", section="Work Experience 2", type="TextInput"/)
+  service.getAnswers(field())
+  service.getAnswers(null)
+  assert.ok(!logs.join('\n').includes('PRIVATE'))
+  service.getAnswers(field({ fieldName: 'x'.repeat(1000) + '\nforged log' }))
+  assert.ok(logs.at(-1).length < 300)
+})

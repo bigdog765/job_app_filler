@@ -23,6 +23,9 @@ server.register('getAnswer', async (fieldPath: FieldPath) => {
 function injectScript(filePath: string) {
   const script = document.createElement('script')
   script.src = chrome.runtime.getURL(filePath)
+  // The page bundle may come from a newer watch build than this content script.
+  // Pass the listening channel explicitly instead of relying on matching builds.
+  script.setAttribute('data-job-app-filler-channel', server.url)
   script.setAttribute('async', 'true')
   script.type = 'module'
   script.onload = function () {
