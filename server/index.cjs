@@ -46,10 +46,25 @@ function createBridge({ token, apiKey, model = MODEL, match = matchProfile }) {
   return server
 }
 
-if (require.main === module) {
-  require('dotenv').config({ path: require('node:path').join(__dirname, '..', '.env') })
-  const server = createBridge({ token: require('./token.cjs')(), apiKey: process.env.OPENAI_API_KEY })
-  server.on('error', () => { console.error('AI bridge could not start. Check whether port 43127 is already in use.'); process.exitCode = 1 })
-  server.listen(43127, '127.0.0.1', () => console.log(`AI bridge listening on 127.0.0.1:43127 (${MODEL}). API key ${process.env.OPENAI_API_KEY ? 'configured' : 'missing; set OPENAI_API_KEY in .env'}.`))
+function startBridge() {
+  // Keep .env values private to the service when Webpack shares this process.
+  const { parsed } = require('dotenv').config({
+    path: require('node:path').join(__dirname, '..', '.env'), processEnv: {},
+  })
+  const apiKey = (process.env.OPENAI_API_KEY ?? parsed?.OPENAI_API_KEY)?.trim()
+  const server = createBridge({ token: require('./token.cjs')(), apiKey })
+  server.on('error', error => {
+    console.error(error.code === 'EADDRINUSE'
+      ? 'Port 43127 is busy. Stop the other npm start or ai:server process and try again.'
+      : `AI service failed to start on 127.0.0.1:43127 (${error.code}).`)
+    process.exitCode = 1
+  })
+  return server.listen(43127, '127.0.0.1', () => {
+    console.log(`AI service listening on 127.0.0.1:43127 (${MODEL}).`)
+    if (apiKey) console.log('OpenAI API key configured.')
+    else console.warn('Local matching only. Set OPENAI_API_KEY in .env and restart to enable AI.')
+  })
 }
-module.exports = { createBridge }
+
+if (require.main === module) startBridge()
+module.exports = { createBridge, startBridge }

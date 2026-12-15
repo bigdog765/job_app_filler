@@ -7,19 +7,24 @@ export function createProfileMatcher(token: string, fetchImpl = fetch, now = Dat
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
   const url = 'http://127.0.0.1:43127'
   let cooldown = 0
-  let status = 'Not checked'
+  let status = 'Waiting for an unmatched question.'
   async function health() {
     const response = await fetchImpl(`${url}/health`, { headers, signal: AbortSignal.timeout(2000) })
     if (!response.ok) throw new Error('unavailable')
     const data = await response.json()
-    if (!data.ready || typeof data.version !== 'string') throw new Error('unavailable')
+    if (typeof data.version !== 'string') throw new Error('unavailable')
+    if (!data.ready) throw new Error('missing-key')
     return data
   }
   return {
     clear() { cache.clear(); cooldown = 0 },
     async status() {
       try { const data = await health(); return { ready: true, model: data.model, message: status } }
-      catch { return { ready: false, message: 'AI service unavailable. Run npm run ai:server with OPENAI_API_KEY in .env.' } }
+      catch (error) {
+        return { ready: false, message: error.message === 'missing-key'
+          ? 'Add OPENAI_API_KEY to .env, then stop and rerun npm start.'
+          : 'AI service unavailable. Run npm start and keep the terminal open.' }
+      }
     },
     async match(data: Request): Promise<Result> {
       if (!data || typeof data.revision !== 'string' || !/^[a-f0-9]{64}$/.test(data.revision) || !Array.isArray(data.candidates) || !data.candidates.length) return { status: 'unavailable' }

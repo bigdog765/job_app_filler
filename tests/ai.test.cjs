@@ -89,6 +89,13 @@ test('background deduplicates, caches and invalidates on profile, context, servi
   now = 600001; await matcher.match(data); assert.equal(calls, 5)
 })
 
+test('AI status distinguishes a stopped service from a running service without a key', async () => {
+  const stopped = createProfileMatcher('token', async () => { throw new Error('offline') })
+  assert.match((await stopped.status()).message, /Run npm start/)
+  const missingKey = createProfileMatcher('token', async () => response({ ready: false, version: '1' }))
+  assert.match((await missingKey.status()).message, /OPENAI_API_KEY/)
+})
+
 test('background rejects invalid provider selections and bounds outage retries', async () => {
   let calls = 0, now = 0
   const matcher = createProfileMatcher('token', async url => {

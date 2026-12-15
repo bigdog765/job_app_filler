@@ -47,9 +47,9 @@ selection; this change does not add generic-form support or new filling behavior
 On-page icons, toolbars, answer editors, and release dialogs are not mounted.
 Autofill runs independently; diagnostics remain in the extension popup. Old Chrome-saved data remains untouched and is not searched.
 
-Run `npm start` for watch builds or `npx webpack --config webpack.prod.js` for a
-single production build, then reload the unpacked extension and refresh the
-application page. The file is read at build time; watch mode tracks edits and
+Run `npm start` to start AI matching and watch the extension for changes.
+After a rebuild, reload the unpacked extension and refresh the application
+page. The file is read at build time; watch mode tracks edits and
 creation/removal. The popup reports the profile loaded by the current page.
 If the developer console reports that the extension bridge did not respond,
 reload the unpacked extension and refresh the application page. An already-open
@@ -72,12 +72,18 @@ AI matching is probabilistic; review filled fields before submitting yourself.
 
 1. Set `OPENAI_API_KEY=...` in the git-ignored root `.env` file (or the server
    process environment). Never put it in the profile or extension source.
-2. Run `npm run ai:server` in a terminal and leave it running. Node 22+ is supported.
-   The service listens only on `127.0.0.1:43127`.
-3. Build with `npx webpack --config webpack.prod.js`, reload the extension at
-   `chrome://extensions`, and refresh the application page.
+2. Run `npm start` from the project root with Node 22 or newer. This starts the
+   local service on `127.0.0.1:43127` and builds the extension in watch mode.
+   Keep the terminal open. Ctrl+C stops both.
+3. Once compilation succeeds, load or reload the unpacked `dist` folder at
+   `chrome://extensions` and refresh the application page.
 4. The popup's **AI fallback for unmatched questions** switch is on by default.
    Its status shows service readiness. Switching it off preserves local matching.
+
+If the API key is missing, startup warns you and local matching still works.
+Restart `npm start` after changing `.env` or the server code. To run a production
+build separately, use `npx webpack --config webpack.prod.js` and then
+`npm run ai:server` for the service alone. Stop any existing `npm start` first.
 
 Only field wording, section/record, type, available option labels, and eligible
 profile entry IDs/question labels/sections go to OpenAI. Saved answer values and

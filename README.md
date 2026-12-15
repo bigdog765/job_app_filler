@@ -6,10 +6,8 @@ Application answers now come exclusively from git-ignored `profile.local.json`.
 Copy the blank `profile.example.json`, enter your values, then rebuild/reload the
 extension and refresh the application page. See [profile setup](docs/local-profile.md).
 The legacy answer editor is read-only pending removal; older saved-answer and
-editor descriptions below describe upstream behavior. Optional OpenAI fallback
-matches unresolved questions to existing profile entries. Run `npm run ai:server`
-with `OPENAI_API_KEY` in `.env`, then rebuild/reload the extension; see the setup
-guide above. Saved answer values stay local.
+editor descriptions below describe upstream behavior. OpenAI matches unresolved
+questions to existing profile entries. Saved answer values stay local.
 
 Job App Filler is a chrome extension that autofills fields properly
 on tedious job sites such as workday, icims, etc. 
@@ -19,19 +17,22 @@ on tedious job sites such as workday, icims, etc.
 ### Features:
 
 - Open source.
-- User's data isn't sent _anywhere_.
+- AI matching sends field and profile question metadata to OpenAI. You can turn
+  it off in the popup and keep using local matching.
 
 ## Quickstart
 
-To get started, clone the repo, install the packages and run webpack.
+Use Node 22 or newer. Install dependencies once with `npm install` and set
+`OPENAI_API_KEY` in the project's git-ignored `.env` file. Then run this from
+the project folder each time you use the extension.
 
 ```bash
-git clone https://github.com/berellevy/job_app_filler.git
-npm i
 npm start
 ```
 
-This will create a **dist** folder in the project root.
+This starts the local AI service, builds the extension in **dist**, and watches
+for changes. Keep the terminal open while using AI. Ctrl+C stops both.
+If the key is missing, the extension still builds and local matching still works.
 
 Install the extension locally by going to your chrome extensions page by pasting **chrome://extensions/** in your address bar
 and clicking the **Load unpacked** button on the top left of the page, choosing the **dist**
