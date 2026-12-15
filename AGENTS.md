@@ -6,8 +6,10 @@ migration is complete. Where older
 
 Steps 1 and 2 are implemented: build-time profile loading/validation, popup
 diagnostics, and one profile-only resolver with exact and bounded semantic
-matching. Legacy storage is untouched and writes are disabled. AI, the generic
-adapter, and deletion of unused editor code remain future work. On-page widgets
+matching. OpenAI fallback now uses a background matcher and a local authenticated
+service; only eligible question metadata is sent and saved values remain local.
+Legacy storage is untouched and writes are disabled. The generic
+adapter and deletion of unused editor code remain future work. On-page widgets
 and dialogs are no longer mounted; autofill runs independently of React UI.
 
 ## Profile and loading

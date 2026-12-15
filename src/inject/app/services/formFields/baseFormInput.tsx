@@ -149,11 +149,18 @@ export abstract class BaseFormInput<AnswerType> {
   }
 
   public get path(): FieldPath {
+    // Only options already rendered for this control; never scrape the page.
+    const select = this.element.querySelector('select')
+    const choices = select
+      ? Array.from(select.options).filter(o => !o.disabled && o.value).map(o => o.textContent?.trim()).filter(Boolean)
+      : Array.from(this.element.querySelectorAll<HTMLInputElement>('input[type="radio"]'))
+        .map(o => o.labels?.[0]?.textContent?.trim()).filter(Boolean)
     return {
       page: this.page,
       section: this.section,
       fieldType: this.fieldType,
       fieldName: this.fieldName,
+      ...(choices.length ? { choices } : {}),
     }
   }
 
@@ -178,13 +185,37 @@ export abstract class BaseFormInput<AnswerType> {
 
   async answer(path?: FieldPath): Promise<Answer[]> {
     path = path || this.path
-    const res = await contentScriptAPI.send('getAnswer', path)
+    if (this.hasExistingValue || !this.element.isConnected) return []
+    const originalPath = JSON.stringify(this.path)
+    let edited = false
+    const changed = () => { edited = true }
+    this.element.addEventListener('input', changed)
+    this.element.addEventListener('change', changed)
+    let res
+    try {
+      // Local service has a 12s provider limit; allow the background round trip.
+      res = await contentScriptAPI.send('getAnswer', path, 25000)
+    } finally {
+      this.element.removeEventListener('input', changed)
+      this.element.removeEventListener('change', changed)
+    }
+    if (edited || this.hasExistingValue || !this.element.isConnected || JSON.stringify(this.path) !== originalPath) return []
     if (res.ok) {
       return res.data
     } else {
       console.log(res, this.path)
       return []
     }
+  }
+
+  public get hasExistingValue(): boolean {
+    if (this.element.querySelector('input[type="radio"]:checked')) return true
+    const select = this.element.querySelector('select')
+    if (select) return !!select.value
+    const populated = (value: any): boolean => Array.isArray(value) ? value.some(populated)
+      : typeof value === 'boolean' ? value
+      : typeof value === 'string' && !['', 'select one', 'select an option', 'select...'].includes(value.trim().toLowerCase())
+    return populated(this.currentValue())
   }
 
   public clickIsInFormfield(e: PointerEvent) {

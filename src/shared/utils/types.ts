@@ -25,6 +25,7 @@ export type FieldPath = {
   section: string
   fieldType: string
   fieldName: string
+  choices?: string[]
 }
 export type Answer<T = any> = {
   profileEntryId?: string

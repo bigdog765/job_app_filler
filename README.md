@@ -6,7 +6,10 @@ Application answers now come exclusively from git-ignored `profile.local.json`.
 Copy the blank `profile.example.json`, enter your values, then rebuild/reload the
 extension and refresh the application page. See [profile setup](docs/local-profile.md).
 The legacy answer editor is read-only pending removal; older saved-answer and
-editor descriptions below describe upstream behavior. AI matching is not connected yet.
+editor descriptions below describe upstream behavior. Optional OpenAI fallback
+matches unresolved questions to existing profile entries. Run `npm run ai:server`
+with `OPENAI_API_KEY` in `.env`, then rebuild/reload the extension; see the setup
+guide above. Saved answer values stay local.
 
 Job App Filler is a chrome extension that autofills fields properly
 on tedious job sites such as workday, icims, etc. 

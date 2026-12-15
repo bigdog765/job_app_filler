@@ -6,6 +6,7 @@ const webpack = require('webpack')
 const uuid = require('uuid')
 
 const envKeys = {
+  'process.env.AI_BRIDGE_TOKEN': JSON.stringify(require('./server/token.cjs')()),
   'process.env.CONTENT_SCRIPT_URL': `"${uuid.v4()}"`,
 }
 

@@ -4,6 +4,7 @@ const loadTs = require('./helpers/loadTs.cjs')
 const resolver = loadTs('src/contentScript/utils/storage/profileResolver.ts')
 const executionLog = loadTs('src/contentScript/executionLog.ts', {}, { console: { log() {}, warn() {}, error() {} } })
 const { validateProfile, resolveProfile } = resolver
+const fallback = loadTs('src/contentScript/utils/storage/aiFallback.ts', { './profileResolver': resolver })
 const entry = (overrides = {}) => ({ id: 'given-name', labels: ['First Name'], value: 'Ada', ...overrides })
 const field = (overrides = {}) => ({ fieldName: 'First Name', section: '', fieldType: 'TextInput', ...overrides })
 const match = (entries, path = field()) => resolveProfile(validateProfile({ entries }), path)
@@ -65,6 +66,7 @@ test('answer service and content bridge use profile only and never touch Chrome 
   const service = loadTs('src/contentScript/utils/storage/answerService.ts', {
     'local-profile': { data: { entries: [entry()] }, error: null }, './profileResolver': resolver,
     '../../executionLog': executionLog,
+    './aiFallback': fallback,
   })
   const methods = {}
   let listener
@@ -86,18 +88,19 @@ test('answer service and content bridge use profile only and never touch Chrome 
   assert.ok(!JSON.stringify(status).includes('Ada'))
 })
 
-test('lookup diagnostics identify mismatched field metadata without logging answers or extra request data', () => {
+test('lookup diagnostics identify mismatched field metadata without logging answers or extra request data', async () => {
   const logs = []
   const service = loadTs('src/contentScript/utils/storage/answerService.ts', {
     'local-profile': { data: { entries: [entry({ value: 'PRIVATE ANSWER' })] }, error: null },
     './profileResolver': resolver,
+    './aiFallback': fallback,
     '../../executionLog': { logEvent: message => logs.push(message) },
   })
-  service.getAnswers(field({ fieldName: 'Employer Name', section: 'Work Experience 2', value: 'PRIVATE REQUEST' }))
+  await service.getAnswers(field({ fieldName: 'Employer Name', section: 'Work Experience 2', value: 'PRIVATE REQUEST' }))
   assert.match(logs.at(-1), /no-match.*Field="Employer Name", section="Work Experience 2", type="TextInput"/)
-  service.getAnswers(field())
-  service.getAnswers(null)
+  await service.getAnswers(field())
+  await service.getAnswers(null)
   assert.ok(!logs.join('\n').includes('PRIVATE'))
-  service.getAnswers(field({ fieldName: 'x'.repeat(1000) + '\nforged log' }))
+  await service.getAnswers(field({ fieldName: 'x'.repeat(1000) + '\nforged log' }))
   assert.ok(logs.at(-1).length < 300)
 })

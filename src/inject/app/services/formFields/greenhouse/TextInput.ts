@@ -24,6 +24,7 @@ export class TextInput extends GreenhouseBaseInput<any> {
     if (this.inputElement() && answers.length > 0){
       const firstAnswer = answers[0]
       await fieldFillerQueue.enqueue(async () => {
+        if (!this.element.isConnected || this.hasExistingValue) return
         this.inputElement().value = firstAnswer.answer
         this.inputElement().dispatchEvent(new InputEvent("input"))
       })

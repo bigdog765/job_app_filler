@@ -19,6 +19,7 @@ import { ContentCopyIcon, GitHubIcon, OpenInNewIcon } from '@src/shared/utils/ic
 import { LogoTitleBar } from '@src/shared/components/LogoTitleBar'
 import { ProfileStatus } from './ProfileStatus'
 import { ExecutionConsole } from './ExecutionConsole'
+import { AiStatus } from './AiStatus'
 
 const EMAIL_ADDRESS = 'berellevy+chromeextensions@gmail.com'
 
@@ -40,6 +41,7 @@ export const App: FC<{}> = () => {
       <Box component={'main'}>
         <Container sx={{ my: 2 }}>
           <ProfileStatus />
+          <AiStatus />
           <ExecutionConsole />
           <Typography variant="h6" sx={{mb: 1}}>
             The Best Autofill Since Sliced Bread.
@@ -60,10 +62,9 @@ export const App: FC<{}> = () => {
             Feaures
           </Typography>
           <Typography mb={1}>Works. Well.</Typography>
-          <Typography mb={1}>Completely free, No login required.</Typography>
           <Typography mb={1}>
-            Your data is stored locally, on your browser and isn't sent{' '}
-            <em>anywhere</em>.
+            Answers come from your local profile. Optional AI matching uses OpenAI
+            to match question wording to your saved profile entries.
           </Typography>
           <Divider sx={{ my: 2 }} />
           <Box my={1}>

@@ -11,8 +11,8 @@ export type ProfileEntry = {
 }
 export type Profile = { entries: ProfileEntry[]; errors: string[] }
 export type Resolution =
-  | { status: 'matched'; entryId: string; value: ProfileValue; matchType: 'exact' | 'semantic' }
-  | { status: 'unmatched'; reason: 'invalid-profile' | 'invalid-field' | 'unsupported' | 'ambiguous' | 'no-match' }
+  | { status: 'matched'; entryId: string; value: ProfileValue; matchType: 'exact' | 'semantic' | 'ai' }
+  | { status: 'unmatched'; reason: 'invalid-profile' | 'invalid-field' | 'unsupported' | 'ambiguous' | 'no-match' | 'ai-disabled' | 'ai-unavailable' | 'ai-uncertain' | 'ai-invalid-response' }
 
 const fieldTypes = ['TextInput', 'SimpleDropdown', 'MultiCheckbox', 'BooleanRadio', 'SingleCheckbox', 'Year', 'MonthYear']
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.length > 0 &&
@@ -78,20 +78,34 @@ export function adaptValue(value: ProfileValue, type: string): ProfileValue | un
   }
 }
 
-export function resolveProfile(profile: Profile, path: FieldPath): Resolution {
-  const none = (reason: Extract<Resolution, { status: 'unmatched' }>['reason']): Resolution => ({ status: 'unmatched', reason })
-  if (profile.errors.length) return none('invalid-profile')
-  if (!path || typeof path.fieldName !== 'string' || !path.fieldName.trim() || typeof path.section !== 'string' || typeof path.fieldType !== 'string') return none('invalid-field')
-  const label = normalize(path.fieldName)
-  if (!fieldTypes.includes(path.fieldType) || /\b(consent|agree|agreement|acknowledge|certify|certification|signature|password)\b/.test(label)) return none('unsupported')
+export function eligibleEntries(profile: Profile, path: FieldPath): ProfileEntry[] {
+  if (profile.errors.length || !path) return []
   const section = sectionKey(path.section)
   const repeated = /^(work experience|education)(\s|$)/.test(section)
-  const candidates = profile.entries.filter(entry =>
+  return profile.entries.filter(entry =>
+    entry.enabled !== false && populated(entry.value) &&
     (!entry.fieldTypes || entry.fieldTypes.includes(path.fieldType)) &&
     (entry.sections ? entry.sections.some(s => sectionKey(s) === section) : !repeated) &&
     // Date pairs must be explicitly scoped to avoid treating them as dropdown choices.
     (!Array.isArray(entry.value) || path.fieldType !== 'MonthYear' || entry.fieldTypes?.includes('MonthYear')) &&
-    adaptValue(entry.value, path.fieldType) !== undefined)
+    adaptValue(entry.value, path.fieldType) !== undefined && compatibleChoices(entry.value, path))
+}
+
+function compatibleChoices(value: ProfileValue, path: FieldPath): boolean {
+  if (!path.choices?.length || !['SimpleDropdown', 'MultiCheckbox', 'BooleanRadio'].includes(path.fieldType)) return true
+  const values = typeof value === 'string' ? [value] : Array.isArray(value) ? value : []
+  const matches = (v: string) => path.choices.filter(c => normalize(c) === normalize(v)).length === 1
+  return path.fieldType === 'MultiCheckbox' ? values.every(matches) : values.some(matches)
+}
+
+export function resolveProfile(profile: Profile, path: FieldPath): Resolution {
+  const none = (reason: Extract<Resolution, { status: 'unmatched' }>['reason']): Resolution => ({ status: 'unmatched', reason })
+  if (profile.errors.length) return none('invalid-profile')
+  if (!path || typeof path.fieldName !== 'string' || !path.fieldName.trim() || path.fieldName.length > 2000 || typeof path.section !== 'string' || path.section.length > 300 || typeof path.fieldType !== 'string' ||
+    (path.choices !== undefined && (!strings(path.choices) || path.choices.length > 200 || path.choices.some(c => c.length > 500)))) return none('invalid-field')
+  const label = normalize(path.fieldName)
+  if (!fieldTypes.includes(path.fieldType) || /\b(consent|agree|agreement|acknowledge|certify|certification|signature|password)\b/.test(label)) return none('unsupported')
+  const candidates = eligibleEntries(profile, path)
   const exact = candidates.filter(entry => entry.labels.some(l => normalize(l) === label))
   const semantic = meaning(label)
   const matches = exact.length ? exact : candidates.filter(entry => semantic >= 0 && entry.labels.some(l => meaning(l) === semantic))

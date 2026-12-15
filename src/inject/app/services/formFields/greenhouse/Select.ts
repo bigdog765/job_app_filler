@@ -52,14 +52,17 @@ export class Select extends GreenhouseBaseInput<any> {
   async fill(): Promise<void> {
     const answers = await this.answer()
     await fieldFillerQueue.enqueue(async () => {
+      if (!this.element.isConnected || this.hasExistingValue || this.selectElement.disabled) return
       for (const answer of answers) {
-        const correctAnswerElement = getElement(
-          this.selectElement,
-          `./option[text() = "${answer.answer}"]`
-        ) as HTMLOptionElement
-        if (correctAnswerElement) {
-          this.selectElement.selectedIndex = correctAnswerElement.index
-          break
+        for (const value of [answer.answer].flat()) {
+          const options = Array.from(this.selectElement.options).filter(o => !o.disabled && o.value && o.textContent.trim().toLowerCase() === String(value).trim().toLowerCase())
+          if (options.length > 1) return
+          if (options.length === 1) {
+            this.selectElement.selectedIndex = options[0].index
+            this.selectElement.dispatchEvent(new Event('input', { bubbles: true }))
+            this.selectElement.dispatchEvent(new Event('change', { bubbles: true }))
+            return
+          }
         }
       }
     })

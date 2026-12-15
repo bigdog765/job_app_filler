@@ -35,13 +35,13 @@ Supported values:
 
 Lookup uses normalized whole labels first, then a small conservative synonym
 dictionary (e.g. Employer / Company Name). Multiple compatible matches produce
-no answer. Add explicit aliases for unsupported wording. Sections accept
+no answer. Unmatched wording can use the AI fallback described below. Sections accept
 Employment History / Work History as aliases of Work Experience. Record numbers
 must match exactly: Work Experience 1 cannot answer Work Experience 2. Work and
 education fields require explicit section scopes; an unnumbered section never
 borrows from a numbered one. Unknown/custom sections match literally.
 
-AI is not connected yet. Passwords, files, full dates, and consent/signature
+Passwords, files, full dates, and consent/signature
 questions are excluded. Existing site adapters still control filling and option
 selection; this change does not add generic-form support or new filling behavior.
 On-page icons, toolbars, answer editors, and release dialogs are not mounted.
@@ -60,3 +60,46 @@ Built bundles contain personal values: do not share a personal build or release
 ZIP. Use a checkout without `profile.local.json` for public builds.
 
 Checks: `npm test`, `npx tsc --noEmit`, and a one-time production build.
+
+## OpenAI fallback
+
+When local exact and bounded semantic lookup find no match, the extension asks
+GPT-4.1 mini to select an existing profile question. It then retrieves that
+entry's original saved answer locally. The model cannot create or rewrite answers.
+Ambiguous local matches do not go to AI. A model refusal, uncertainty, invalid ID,
+timeout, incompatible option, or unavailable service leaves the field unchanged.
+AI matching is probabilistic; review filled fields before submitting yourself.
+
+1. Set `OPENAI_API_KEY=...` in the git-ignored root `.env` file (or the server
+   process environment). Never put it in the profile or extension source.
+2. Run `npm run ai:server` in a terminal and leave it running. Node 22+ is supported.
+   The service listens only on `127.0.0.1:43127`.
+3. Build with `npx webpack --config webpack.prod.js`, reload the extension at
+   `chrome://extensions`, and refresh the application page.
+4. The popup's **AI fallback for unmatched questions** switch is on by default.
+   Its status shows service readiness. Switching it off preserves local matching.
+
+Only field wording, section/record, type, available option labels, and eligible
+profile entry IDs/question labels/sections go to OpenAI. Saved answer values and
+the full profile stay in extension contexts. The API key stays in the local
+service. OpenAI API usage is billed separately. Requests use `store: false`.
+The service requires a generated `.openai-bridge-token`, shared only with the
+background bundle. If you remove/rotate that file, rebuild and reload the
+extension and restart the service. Do not distribute personal builds or tokens.
+
+The execution console distinguishes `ai` matches, `ai-uncertain`, `ai-disabled`,
+`ai-invalid-response`, and `ai-unavailable`. It also reports when fallback starts.
+Unrendered dropdown options are checked by the site adapter when the menu opens;
+the model does not invent alternative option wording. User edits during lookup
+discard the pending answer. No application is submitted automatically.
+
+The background worker deduplicates concurrent lookups and caches successful
+selections and nulls for 10 minutes (up to 200 entries), keyed by profile revision,
+field/candidates, model and prompt/service revision. Errors trigger a 10-second
+cooldown with no automatic retries. Restarting the service invalidates cached
+matches. Provider calls time out after 12 seconds; the page bridge allows 25 seconds.
+After fixing an outage or changing settings, refresh the page to retry skipped fields.
+
+Tests mock OpenAI by default. Optional paid live check using the sponsorship
+question and your profile's eligible question labels: `node tests/live-ai.cjs`.
+The default model and matching instructions are in `server/matcher.cjs`.
