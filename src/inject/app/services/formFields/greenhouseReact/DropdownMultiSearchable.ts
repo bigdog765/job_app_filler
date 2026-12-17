@@ -17,7 +17,7 @@ import { EditableAnswer } from "../../../hooks/useEditableAnswerState";
  */
 export class DropdownMultiSearchable extends GreenhouseReactBaseInput<any> {
   static XPATH = xpaths.DROPDOWN_MULTI_SEARCHABLE
-  fieldType = 'SimpleDropdown'
+  fieldType = 'MultiCheckbox'
   public get answerValue() {
     return {
       ...super.answerValue,
@@ -144,7 +144,6 @@ export class DropdownMultiSearchable extends GreenhouseReactBaseInput<any> {
       this.element,
       `.//input[@class="select__input"]`
     ) as HTMLInputElement
-    input["reactProps"] = getReactProps(input)
     return input
   }
 
@@ -169,26 +168,29 @@ export class DropdownMultiSearchable extends GreenhouseReactBaseInput<any> {
   async fill(): Promise<void> {
     await scrollBack(async () => {
       await fieldFillerQueue.enqueue(async () => {
-        const answers = await this.answer()
-        if (answers.length > 0) {
-          this.clearSelection()
-          this.openDropdown()
-          for (const storedAnswer of answers) {
-            const answerValue = storedAnswer.answer[0]
-            if (!answerValue) {
-              break
-            }
-            fillReactTextInput(this.searchInputElement, answerValue)
-            const correctAnswerElement = await this.waitForCorrectAnswerElement(
-              answerValue
-            )
-            if (correctAnswerElement) {
-              correctAnswerElement.click()
-              break
+        if (!this.element.isConnected || this.hasExistingValue || this.dropdownIsOpen || this.searchInputElement?.value) return
+        this.openDropdown()
+        try {
+          if (!await this.waitForDropdownElement()) return
+          const answers = await this.answer()
+          if (!this.dropdownIsOpen || this.searchInputElement?.value) return
+          for (const value of answers.flatMap(answer => answer.answer)) {
+            if (!this.element.isConnected || this.searchInputElement?.value) return
+            this.openDropdown()
+            if (!await this.waitForDropdownElement()) return
+            const matches = this.menuOptions.filter(el => el.textContent.trim() === value)
+            if (matches.length > 1) return
+            if (matches.length === 1) matches[0].click()
+            else if (this.searchInputElement) {
+              fillReactTextInput(this.searchInputElement, value)
+              const option = await this.waitForCorrectAnswerElement(value)
+              if (!option || option.getAttribute('aria-disabled') === 'true') return
+              option.click()
             }
           }
+        } finally {
+          if (this.element.isConnected) this.closeDropdown()
         }
-        this.closeDropdown()
       })
     })
   }

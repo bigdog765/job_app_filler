@@ -100,19 +100,17 @@ export class Dropdown extends GreenhouseBaseInput<any> {
   async fill(): Promise<void> {
     const answers = await this.answer()
     await fieldFillerQueue.enqueue(async () => {
-      if (answers.length > 0) {
-        for (const answer of answers) {
+      if (answers.length > 0 && this.element.isConnected && !this.hasExistingValue) {
+        for (const value of answers.flatMap(answer => answer.answer)) {
           this.openDropdown()
           if (this.dropdownIsOpen) {
-            const correctAnswerXpath  = [
-              `.//div[contains(text(), "${answer.answer}")]/parent::li`
-            ].join("")
-            const correctAnswerElement = getElement(
-              this.dropdownElement,
-              correctAnswerXpath
-            )
-            if (correctAnswerElement) {
-              correctAnswerElement.dispatchEvent(new Event("mouseup", {
+            const list = this.dropdownElement
+            if (!list) break
+            const matches = Array.from(list.querySelectorAll('li'))
+              .filter(el => !el.matches('[aria-disabled="true"], .select2-disabled') &&
+                el.textContent.trim().toLowerCase() === value.trim().toLowerCase())
+            if (matches.length === 1) {
+              matches[0].dispatchEvent(new Event("mouseup", {
                 bubbles: true,
                 cancelable: true,
               }))

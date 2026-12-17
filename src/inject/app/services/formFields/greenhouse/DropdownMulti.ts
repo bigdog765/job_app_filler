@@ -12,7 +12,7 @@ import { EditableAnswer } from '../../../hooks/useEditableAnswerState'
 
 export class DropdownMulti extends GreenhouseBaseInput<any> {
   static XPATH = xpaths.DROPDOWN_MULTI
-  fieldType = 'SimpleDropdown'
+  fieldType = 'MultiCheckbox'
   public get answerValue() {
     return {
       ...super.answerValue,
@@ -65,13 +65,9 @@ export class DropdownMulti extends GreenhouseBaseInput<any> {
       const answers = await this.answer()
       if (answers.length > 0) {
         const {dropdown} = this.elements
-        dropdown.clearSelection()
-        dropdown.open()
-        for (const answer of answers) {
-          const answerValue = answer.answer[0]
-          if (dropdown.selectAnswer(answerValue)) {
-            break
-          }
+        for (const value of answers.flatMap(answer => answer.answer)) {
+          dropdown.open()
+          if (!dropdown.selectAnswer(value)) break
         }
         dropdown.close()
       }

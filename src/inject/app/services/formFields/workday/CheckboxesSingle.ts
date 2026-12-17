@@ -59,15 +59,6 @@ export class CheckboxesSingle extends WorkdayBaseInput<any> {
     return stored.some((answer) => stringMatch.contains(current, answer))
   }
 
-  getCheckboxElement(answer: string): HTMLInputElement {
-    const XPATH = [
-      ".//div[@role='cell']",
-      `[.//label[normalize-space(text())='${answer}']]`,
-      "//input[@type='checkbox']",
-    ].join('')
-    return getElement(this.element, XPATH) as HTMLInputElement
-  }
-
   public get fieldSnapshot(): Answer {
     return {
       path: this.path,
@@ -77,27 +68,7 @@ export class CheckboxesSingle extends WorkdayBaseInput<any> {
 
   async fill(): Promise<void> {
     await fieldFillerQueue.enqueue(async () => {
-      await scrollBack(async () => {
-        if (this.selectedCheckBoxElement) {
-          getElement(
-            this.selectedCheckBoxElement,
-            ".//input[@type='checkbox']"
-          ).click()
-        }
-        const answers = (await this.answer()) || []
-        const answerValues = answers
-          .map((answer: Answer) => answer.answer)
-          .flat()
-        const answerList = structuredClone(answerValues)
-        while (answerList.length > 0) {
-          const answer = answerList.shift()
-          const checkboxElement = this.getCheckboxElement(answer)
-          if (checkboxElement && !checkboxElement.checked) {
-            checkboxElement.click()
-            break
-          }
-        }
-      })
+      await scrollBack(() => this.fillChoiceInputs())
     })
   }
 

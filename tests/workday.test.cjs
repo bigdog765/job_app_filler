@@ -54,6 +54,11 @@ function setup(t, html = sourceField, beforeFill = () => {}) {
     './WorkdayBaseInput': workdayBase, './xpaths': { xpaths }, '../utils': utils,
   }
   const { TextInput } = loadTs('src/inject/app/services/formFields/workday/TextInput.ts', common, globals)
+  const { CheckboxesSingle } = loadTs('src/inject/app/services/formFields/workday/CheckboxesSingle.ts', {
+    ...common, '@src/shared/utils/scroll': { scrollBack: async fn => fn() },
+    '../../../MoreInfoPopup/AnswerDisplay/AnswerValueDisplay/AnswerValueBackupStrings': {},
+    '../../../hooks/answerValueInit': {}, '@src/shared/utils/stringMatch': loadTs('src/shared/utils/stringMatch.ts'),
+  }, globals)
   const { DropdownSearchable } = loadTs('src/inject/app/services/formFields/workday/DropdownSearchable.ts', {
     ...common,
     '../../../MoreInfoPopup/AnswerDisplay/AnswerValueDisplay/AnswerValueBackupStrings': {},
@@ -79,8 +84,59 @@ function setup(t, html = sourceField, beforeFill = () => {}) {
     '../../../MoreInfoPopup/AnswerDisplay/AnswerValueDisplay/AnswerValueBackupStrings': {},
     '../../../hooks/answerValueInit': {},
   }, { ...globals, Event: window.Event })
-  return { document, window, requests, pending, TextInput, DropdownSearchable, Dropdown, Select, elements, api }
+  return { document, window, requests, pending, TextInput, DropdownSearchable, Dropdown, Select, CheckboxesSingle, elements, api }
 }
+
+function usePrediction(h, guess) {
+  const resolver = loadTs('src/contentScript/utils/storage/profileResolver.ts')
+  const fallback = loadTs('src/contentScript/utils/storage/aiFallback.ts', { './profileResolver': resolver })
+  const logs = []
+  const service = loadTs('src/contentScript/utils/storage/answerService.ts', {
+    'local-profile': { data: { entries: [{ id: 'first', labels: ['First Name'], value: 'Private', fieldTypes: ['TextInput'] }] } },
+    './profileResolver': resolver, './aiFallback': fallback,
+    '../../executionLog': { logEvent: (message, level, reviewField) => logs.push({ message, level, reviewField }) },
+  }, { chrome: { runtime: { sendMessage: async ({ data }) => {
+    h.requests.push(data.field)
+    return { status: 'ok', entryId: null, guess }
+  } } } })
+  h.api.send = async (_, path) => ({ ok: true, data: await service.getAnswers(path) })
+  return logs
+}
+
+test('Workday fills an AI draft, marks the question for review, and keeps answer text out of logs', async t => {
+  const h = setup(t, '<div data-automation-id="formField-why"><label>What motivates you?</label><input type="text"></div>')
+  const logs = usePrediction(h, 'Solving problems with teammates.')
+  h.document.querySelector('input').__reactProps$fixture = { onChange() {} }
+  await h.TextInput.autoDiscover(h.document)
+  await Promise.all(h.pending)
+  assert.equal(h.document.querySelector('input').value, 'Solving problems with teammates.')
+  assert.equal(logs.at(-1).reviewField, 'What motivates you?')
+  assert.equal(logs.at(-1).level, 'warn')
+  assert.doesNotMatch(JSON.stringify(logs), /teammates|Private/)
+})
+
+test('Workday checkbox groups and native Greenhouse multiselects apply multiple guesses and preserve edits', async t => {
+  for (const existing of [true, false]) {
+    const h = setup(t, '<div data-automation-id="formField-shift"><legend>What shifts work for you?</legend>' +
+      '<label><input type="checkbox">AM</label><label><input type="checkbox" disabled>Closed</label>' +
+      '<label><input type="checkbox">PM</label><label><input type="checkbox">Evening</label></div>' +
+      '<div id="native"><label>Shifts?</label><select multiple><option>AM</option><option disabled>Closed</option><option>PM</option><option>Evening</option></select></div>')
+    usePrediction(h, [0, 2])
+    const boxes = [...h.document.querySelectorAll('input')]
+    const select = h.document.querySelector('select')
+    if (existing) { boxes[2].checked = true; select.options[2].selected = true }
+    await h.CheckboxesSingle.autoDiscover(h.document)
+    new h.Select(h.document.querySelector('#native'))
+    await Promise.all(h.pending)
+    assert.deepEqual(boxes.map(b => b.checked), existing ? [false, false, true, false] : [true, false, false, true])
+    assert.deepEqual([...select.selectedOptions].map(o => o.textContent), existing ? ['PM'] : ['AM', 'Evening'])
+    assert.equal(h.requests.length, existing ? 0 : 2)
+    for (const path of h.requests) {
+      assert.equal(path.fieldType, 'MultiCheckbox')
+      assert.deepEqual(path.choices, ['AM', 'PM', 'Evening'])
+    }
+  }
+})
 
 test('pending AI answers cannot overwrite typing, cleared edits, or a replaced field', async t => {
   for (const mode of ['typed', 'cleared', 'removed']) {
@@ -211,6 +267,32 @@ const regularSourceField = `<div data-automation-id="formField-source">
   <div><button id="source--source" type="button" aria-haspopup="listbox" value="">Select One</button><input type="text" value=""></div>
 </div>`
 
+test('Workday sends delayed enabled choices to AI and applies the predicted essential-functions option', async t => {
+  const question = 'Are you able to perform the essential functions of the job for which you are seeking employment with or without a reasonable accommodation? Please let us know if you need assistance.'
+  const h = setup(t, regularSourceField.replace('How Did You Hear About Us?*', question))
+  const logs = usePrediction(h, [1])
+  const button = h.document.querySelector('button')
+  button.onclick = () => {
+    button.setAttribute('aria-expanded', 'true')
+    button.setAttribute('aria-controls', 'essential-options')
+    setTimeout(() => {
+      h.document.body.insertAdjacentHTML('beforeend', '<ul id="essential-options"><li role="option" aria-disabled="true">Select One</li><li role="option">No</li><li role="option">Yes</li></ul>')
+      for (const option of h.document.querySelectorAll('li')) option.onclick = () => {
+        button.value = button.textContent = option.textContent
+        button.setAttribute('aria-expanded', 'false')
+        option.parentElement.remove()
+      }
+    }, 5)
+  }
+  await h.Dropdown.autoDiscover(h.document)
+  await Promise.all(h.pending)
+  assert.equal(button.value, 'Yes')
+  assert.equal(h.requests.length, 1)
+  assert.equal(h.requests[0].fieldName, question)
+  assert.deepEqual(h.requests[0].choices, ['No', 'Yes'])
+  assert.equal(logs.at(-1).reviewField, question)
+})
+
 test('unmatched Workday sponsorship wording uses AI selection then clicks the saved answer', async t => {
   const question = 'Do you now, or will you in the future, require sponsorship (e.g., H-1B / H4 or F-1 OPT visa status) to work legally for Credit Acceptance in the United States?*'
   const h = setup(t, regularSourceField.replace('How Did You Hear About Us?*', question))
@@ -320,8 +402,8 @@ test('regular dropdown rejects missing options and skips ambiguous options witho
       h.document.body.appendChild(list)
     }
     await h.Dropdown.autoDiscover(h.document)
-    if (labels.length === 1) await assert.rejects(Promise.all(h.pending), /No matching Workday dropdown option/)
-    else await Promise.all(h.pending)
+    await Promise.all(h.pending)
+    assert.deepEqual(h.requests[0].choices, labels)
     assert.equal(selections, 0)
     assert.equal(button.value, '')
     assert.equal(button.getAttribute('aria-expanded'), 'false')

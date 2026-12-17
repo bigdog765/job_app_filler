@@ -73,6 +73,18 @@ export class Dropdown extends WorkdayBaseInput<string[] | null> {
       ? document.getElementById(this.dropdownId) : null
   }
 
+  private get enabledOptions(): HTMLElement[] {
+    const list = this.dropdownElement
+    if (!list || list.getAttribute('aria-busy') === 'true') return []
+    return Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'))
+      .filter(el => !el.matches('[aria-disabled="true"], [disabled], [hidden], [aria-hidden="true"]') &&
+        !!el.textContent?.trim() && !/^(select one|select an option|loading)[.…]*$/i.test(el.textContent.trim()))
+  }
+
+  protected get availableChoices() {
+    return this.enabledOptions.map(el => el.textContent.trim())
+  }
+
   public clickIsInFormfield(e: PointerEvent): boolean {
     const target = e.target as HTMLElement
     return (
@@ -112,57 +124,54 @@ export class Dropdown extends WorkdayBaseInput<string[] | null> {
       const timer = setTimeout(() => finish(), 3000)
       observer.observe(document.documentElement, {
         childList: true, subtree: true, characterData: true, attributes: true,
-        attributeFilter: ['aria-controls', 'aria-expanded', 'aria-disabled', 'disabled', 'value'],
+        attributeFilter: ['aria-controls', 'aria-expanded', 'aria-disabled', 'aria-busy', 'disabled', 'value'],
       })
       check()
     })
   }
 
-  /**
-   * ### Storage Format
-   * Since dropdowns don't always have the same choices, the user can save backup answers.
-   * Therefore, the code cycles through the stored answers, trying each one. The first
-   * match that found is selected.
-   * For now the ui only supports one answer.
-   *
-   */
+  private async selectOption(values: string[]) {
+    const option = await this.waitFor<HTMLElement | null>(() => {
+      if (!this.element.isConnected || this.hasValue || !this.dropdownIsOpen) return null
+      const options = this.enabledOptions
+      for (const value of values) {
+        const matches = options.filter(el => this.normalizeOption(el.textContent || '') === this.normalizeOption(value))
+        if (matches.length > 1) return null
+        if (matches.length === 1) return matches[0]
+      }
+      return undefined
+    })
+    if (option === undefined) throw new Error('No matching Workday dropdown option became available.')
+    if (!option?.isConnected || !this.element.isConnected || this.hasValue) return
+    option.click()
+    const selected = await this.waitFor(() => {
+      if (!this.element.isConnected) return false
+      if (this.isFilled(this.currentValue() || '', values)) return true
+      if (this.hasValue) return false
+      return undefined
+    })
+    if (!selected) throw new Error('Workday did not retain the selected dropdown option.')
+  }
+
   async fill(): Promise<void> {
     await fieldFillerQueue.enqueue(async () => {
       if (!this.element.isConnected || this.buttonElement.disabled || this.hasValue) return
-      const answers = await this.answer()
-      const values = answers.flatMap(answer => answer.answer).filter(value => typeof value === 'string') as string[]
-      if (!values.length || !this.element.isConnected || this.hasValue) return
       await scrollBack(async () => {
+        if (this.dropdownIsOpen) return
         this.openDropdown()
-        const option = await this.waitFor<HTMLElement | null>(() => {
-          if (!this.element.isConnected || this.hasValue) return null
-          const list = this.dropdownElement
-          if (!list) return undefined
-          const options = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'))
-            .filter(el => el.getAttribute('aria-disabled') !== 'true' && !el.hasAttribute('disabled'))
-          for (const value of values) {
-            const matches = options.filter(el => this.normalizeOption(el.textContent || '') === this.normalizeOption(value))
-            if (matches.length > 1) return null
-            if (matches.length === 1) return matches[0]
-          }
-          return undefined
-        })
-        if (!option || this.hasValue || !option.isConnected) {
-          this.closeDropdown()
-          if (option === undefined) throw new Error('No matching Workday dropdown option became available.')
-          return
-        }
-        // Dispatch a complete DOM click so React receives its normal event.
-        option.click()
-        const selected = await this.waitFor(() => {
-          if (!this.element.isConnected) return false
-          if (this.isFilled(this.currentValue() || '', values)) return true
-          if (this.hasValue) return false
-          return undefined
-        })
-        if (!selected) {
-          this.closeDropdown()
-          throw new Error('Workday did not retain the selected dropdown option.')
+        try {
+          // Workday renders this control's choices in a separate listbox on open.
+          const ready = await this.waitFor(() => {
+            if (!this.element.isConnected || this.hasValue) return false
+            return this.enabledOptions.length ? true : undefined
+          })
+          if (!ready) return
+          const answers = await this.answer()
+          const values = answers.flatMap(answer => answer.answer).filter(value => typeof value === 'string') as string[]
+          if (!values.length || !this.element.isConnected || this.hasValue || !this.dropdownIsOpen) return
+          await this.selectOption(values)
+        } finally {
+          if (this.element.isConnected && this.buttonElement && !this.hasValue) this.closeDropdown()
         }
       })
     })

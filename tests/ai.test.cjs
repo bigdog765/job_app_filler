@@ -56,9 +56,13 @@ test('AI candidates respect enabled state, value shape, available options and re
     assert.deepEqual(data.candidates.map(c => c.id), ['two']); return { status: 'ok', entryId: 'one' }
   })
   assert.equal((await resolve({ fieldName: 'Organization worked for', section: 'Employment History 2', fieldType: 'TextInput' })).reason, 'ai-invalid-response')
-  let calls = 0
-  await createAnswerResolver(profile, async () => { calls++; return { status: 'ok', entryId: null } })({ ...field, choices: ['Other'] })
-  assert.equal(calls, 0)
+  let eligible
+  const choiceOnly = await createAnswerResolver(profile, async data => {
+    eligible = data.candidates
+    return { status: 'ok', entryId: null, guess: [0] }
+  })({ ...field, choices: ['Other'] })
+  assert.deepEqual(eligible, [])
+  assert.deepEqual(choiceOnly.value, ['Other'])
 })
 
 test('null, invented IDs, disabled AI, failures and malformed replies leave fields unchanged', async () => {
@@ -109,7 +113,7 @@ test('background rejects invalid provider selections and bounds outage retries',
 
 test('OpenAI request uses strict structured output and never trusts refusals, incomplete output or foreign IDs', async () => {
   const data = { field, candidates: entries.map(({ id, labels }) => ({ id, labels })) }
-  const good = { status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{"entryId":"combined"}' }] }] }
+  const good = { status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{"decision":{"entryId":"combined"}}' }] }] }
   const result = await matchProfile(data, { apiKey: 'secret', fetchImpl: async (_, options) => {
     const body = JSON.parse(options.body)
     assert.equal(body.store, false); assert.equal(body.text.format.strict, true)
@@ -120,10 +124,57 @@ test('OpenAI request uses strict structured output and never trusts refusals, in
   } })
   assert.equal(result.entryId, 'combined')
   for (const body of [ { ...good, status: 'incomplete' }, { status: 'completed', output: [{ type: 'message', content: [{ type: 'refusal' }] }] },
-    { status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{"entryId":"foreign"}' }] }] } ]) {
+    { status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: '{"decision":{"entryId":"foreign"}}' }] }] } ]) {
     await assert.rejects(matchProfile(data, { apiKey: 'secret', fetchImpl: async () => response(body) }))
   }
   await assert.rejects(matchProfile({ ...data, candidates: entries }, { apiKey: 'secret', fetchImpl: () => assert.fail('Values must be rejected') }))
+})
+
+test('a single OpenAI call can predict choices or draft text and the worker caches the validated guess', async () => {
+  for (const [fieldType, choices, guess, value] of [
+    ['SimpleDropdown', ['No', 'Yes'], [1], ['Yes']],
+    ['MultiCheckbox', ['Morning', 'Evening', 'Weekend'], [2, 0], ['Weekend', 'Morning']],
+    ['BooleanRadio', ['Yes', 'No'], [1], 'No'],
+    ['TextInput', undefined, '  I enjoy solving challenging problems. ', 'I enjoy solving challenging problems.'],
+  ]) {
+    let calls = 0
+    const matcher = createProfileMatcher('local', async (url, options) => {
+      if (url.endsWith('/health')) return response({ ready: true, version: '2' })
+      const result = await matchProfile(JSON.parse(options.body), { apiKey: 'secret', fetchImpl: async (_, request) => {
+        calls++
+        const body = JSON.parse(request.body)
+        assert.deepEqual(body.text.format.schema.required, ['decision'])
+        assert.ok(JSON.parse(body.input).candidates.every(c => !('value' in c)))
+        return response({ status: 'completed', output: [{ type: 'message', content: [
+          { type: 'output_text', text: JSON.stringify({ decision: { guess } }) },
+        ] }] })
+      } })
+      return response(result)
+    })
+    const resolve = createAnswerResolver(profile, data => matcher.match(data))
+    const path = { fieldName: 'A new application question', section: '', fieldType, choices }
+    const expected = { status: 'matched', value, matchType: 'ai-guess' }
+    assert.deepEqual(await resolve(path), expected)
+    assert.deepEqual(await resolve(path), expected)
+    assert.equal(calls, 1)
+  }
+})
+
+test('guesses cannot override a profile match, invent choices, double-select, or fill protected fields', async () => {
+  for (const [overrides, guess, entryId = null] of [
+    [{}, [2]], [{}, [-1]], [{}, [0, 1]], [{}, ['Yes']], [{}, []], [{}, [1], 'combined'],
+    [{ choices: ['Select One', 'Other'] }, [0]], [{ choices: ['Yes', 'YES'] }, [1]],
+    [{ fieldType: 'MultiCheckbox' }, [1, 1]], [{ fieldType: 'TextInput' }, '   '],
+    [{ fieldType: 'TextInput' }, 'a'.repeat(1201)], [{ fieldName: 'What is your disability status?' }, [0]],
+  ]) {
+    const resolve = createAnswerResolver(profile, async () => ({ status: 'ok', entryId, guess }))
+    assert.equal((await resolve({ ...field, ...overrides })).reason, 'ai-invalid-response')
+  }
+  let calls = 0
+  const resolve = createAnswerResolver(profile, async () => { calls++; return { status: 'ok', entryId: null, guess: [0] } })
+  assert.equal((await resolve({ ...field, fieldName: entries[0].labels[0] })).matchType, 'exact')
+  assert.equal((await resolve({ ...field, fieldName: 'I agree to these terms' })).reason, 'unsupported')
+  assert.equal(calls, 0)
 })
 
 test('local bridge requires authorization, rejects websites and never forwards raw provider errors', async t => {

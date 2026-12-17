@@ -17,6 +17,11 @@ const diagnosticText = (value: unknown) => JSON.stringify(typeof value === 'stri
 export async function getAnswers(path: FieldPath): Promise<Answer[]> {
   const result = await resolveAnswer(path)
   const context = `Field=${diagnosticText(path?.fieldName)}, section=${diagnosticText(path?.section)}, type=${diagnosticText(path?.fieldType)}.`
+  if (result.status === 'matched' && result.matchType === 'ai-guess') {
+    const label = [path.section, path.fieldName].filter(Boolean).join(' · ').slice(0, 200)
+    logEvent(`AI best guess — review this field. ${context}`, 'warn', label)
+    return [{ answer: result.value, path: { ...path }, matchType: 'AI best guess' }]
+  }
   logEvent(`${result.status === 'matched' ? `Answer lookup: ${result.matchType} profile match (${result.entryId}).` : `Answer lookup skipped: ${result.reason}.`} ${context}`, result.status === 'matched' ? 'info' : 'warn')
   return result.status === 'matched' ? [{
     answer: result.value, path: { ...path }, profileEntryId: result.entryId,

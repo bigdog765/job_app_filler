@@ -8,6 +8,7 @@ module.exports = function loadTs(filename, mocks = {}, globals = {}) {
   const result = { exports: {} }
   const requireMock = name => {
     if (Object.hasOwn(mocks, name)) return mocks[name]
+    if (name === '@src/shared/utils/aiPrediction') return require('../../src/shared/utils/aiPrediction.js')
     throw new Error(`Unexpected dependency: ${name}`)
   }
   new Function('require', 'module', 'exports', ...Object.keys(globals), code)(requireMock, result, result.exports, ...Object.values(globals))

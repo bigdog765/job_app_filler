@@ -12,6 +12,7 @@ export type ProfileEntry = {
 export type Profile = { entries: ProfileEntry[]; errors: string[] }
 export type Resolution =
   | { status: 'matched'; entryId: string; value: ProfileValue; matchType: 'exact' | 'semantic' | 'ai' }
+  | { status: 'matched'; entryId?: never; value: string | string[]; matchType: 'ai-guess' }
   | { status: 'unmatched'; reason: 'invalid-profile' | 'invalid-field' | 'unsupported' | 'ambiguous' | 'no-match' | 'ai-disabled' | 'ai-unavailable' | 'ai-uncertain' | 'ai-invalid-response' }
 
 const fieldTypes = ['TextInput', 'SimpleDropdown', 'MultiCheckbox', 'BooleanRadio', 'SingleCheckbox', 'Year', 'MonthYear']
@@ -104,7 +105,7 @@ export function resolveProfile(profile: Profile, path: FieldPath): Resolution {
   if (!path || typeof path.fieldName !== 'string' || !path.fieldName.trim() || path.fieldName.length > 2000 || typeof path.section !== 'string' || path.section.length > 300 || typeof path.fieldType !== 'string' ||
     (path.choices !== undefined && (!strings(path.choices) || path.choices.length > 200 || path.choices.some(c => c.length > 500)))) return none('invalid-field')
   const label = normalize(path.fieldName)
-  if (!fieldTypes.includes(path.fieldType) || /\b(consent|agree|agreement|acknowledge|certify|certification|signature|password)\b/.test(label)) return none('unsupported')
+  if (!fieldTypes.includes(path.fieldType) || /\b(consent|agree|agreement|acknowledge|attest|certify|certification|signature|password|upload)\b/.test(label)) return none('unsupported')
   const candidates = eligibleEntries(profile, path)
   const exact = candidates.filter(entry => entry.labels.some(l => normalize(l) === label))
   const semantic = meaning(label)

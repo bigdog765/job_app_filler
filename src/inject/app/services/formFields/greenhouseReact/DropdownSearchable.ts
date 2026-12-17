@@ -82,30 +82,20 @@ export class DropdownSearchable extends GreenhouseReactBaseInput<any> {
     // TODO: break out dropdown as separate component.
     await fieldFillerQueue.enqueue(async () => {
       await scrollBack(async () => {
-        const answers = await this.answer()
-        if (answers.length > 0) {
-          this.clearSelection()
-          this.dropdown.open()
-          if (await this.dropdown.isOpen()) {
-            const choices = await this.elements.waitForChoices()
-            // pagination of lazy answers is 
-            if (choices.length < 100) {
-              for (const storedAnswer of answers) {
-                const answerValue = storedAnswer.answer[0]
-                if (await this.dropdown.fill(answerValue)) {
-                  break
-                }
-              }
-            } else {
-              for (const storedAnswer of answers) {
-                const answerValue = storedAnswer.answer[0]
-                if (await this.dropdown.fillBySearch(answerValue)) {
-                  break
-                }
-              }
-            }
+        if (!this.element.isConnected || this.hasExistingValue || this.elements.searchInput?.value || this.elements.dropdown) return
+        this.dropdown.open()
+        try {
+          if (!await this.dropdown.isOpen()) return
+          const answers = await this.answer()
+          if (!this.elements.dropdown || this.elements.searchInput?.value) return
+          for (const value of answers.flatMap(answer => answer.answer)) {
+            const options = this.menuOptions.filter(el => el.textContent.trim() === value)
+            if (options.length > 1) return
+            if (options.length === 1) { options[0].click(); break }
+            if (this.menuOptions.length >= 100 && await this.dropdown.fillBySearch(value)) break
           }
-          this.dropdown.close()
+        } finally {
+          if (this.element.isConnected && this.elements.dropdown) this.dropdown.close()
         }
       })
     })

@@ -2,7 +2,6 @@ import fieldFillerQueue from '@src/shared/utils/fieldFillerQueue'
 import { getElement } from '@src/shared/utils/getElements'
 import { WorkdayBaseInput } from './WorkdayBaseInput'
 import stringMatch from '@src/shared/utils/stringMatch'
-import { lowerText } from '@src/shared/utils/xpath'
 import { xpaths } from './xpaths'
 
 export class BooleanRadio extends WorkdayBaseInput<string> {
@@ -55,18 +54,7 @@ export class BooleanRadio extends WorkdayBaseInput<string> {
   }
 
   async fill(): Promise<void> {
-    await fieldFillerQueue.enqueue(async () => {
-      const answer = await this.answer()
-      if (answer.length > 0) {
-        const XPATH = [
-          '//div',
-          `[label[${lowerText()}='${answer[0].answer.toLowerCase()}']]`,
-          "//input[@type='radio']",
-        ].join('')
-        const checkElement = getElement(this.element, XPATH)
-        checkElement?.click()
-      }
-    })
+    await fieldFillerQueue.enqueue(() => this.fillChoiceInputs())
   }
   
 }

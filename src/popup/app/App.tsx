@@ -63,8 +63,8 @@ export const App: FC<{}> = () => {
           </Typography>
           <Typography mb={1}>Works. Well.</Typography>
           <Typography mb={1}>
-            Answers come from your local profile. Optional AI matching uses OpenAI
-            to match question wording to your saved profile entries.
+            Saved profile answers come first. When no answer fits, AI can
+            choose options or draft text for you to review.
           </Typography>
           <Divider sx={{ my: 2 }} />
           <Box my={1}>

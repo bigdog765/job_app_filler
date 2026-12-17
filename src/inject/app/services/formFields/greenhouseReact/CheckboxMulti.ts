@@ -11,7 +11,7 @@ import { CheckboxWrapperContainer } from "./ElementWrappers/CheckboxWrapperConta
 
 export class CheckboxMulti extends GreenhouseReactBaseInput<any> {
   static XPATH = xpaths.CHECKBOX_MULTI
-  fieldType = "SimpleDropdown"
+  fieldType = "MultiCheckbox"
   public get answerValue() {
     return {
       ...super.answerValue,
@@ -48,9 +48,6 @@ export class CheckboxMulti extends GreenhouseReactBaseInput<any> {
     })
   }
 
-  /**
-   * for now treat multis like singles.
-   */
   currentValue() {
     const firstSelectedElement = this.choiceElements.find(el => el.checked)
     return firstSelectedElement?.value || ""
@@ -68,20 +65,7 @@ export class CheckboxMulti extends GreenhouseReactBaseInput<any> {
   }
 
   async fill(): Promise<void> {
-    await fieldFillerQueue.enqueue(async () => {
-      const answers = await this.answer()
-      if (answers.length > 0) {
-        const choiceElements = this.choiceElements
-        choiceElements.forEach(el => el.uncheck())
-        for (const storedAnswer of answers) {
-          const correctChoice = this.choiceElements.find(el => el.value === storedAnswer.answer[0])
-          if (correctChoice) {
-            correctChoice.check()
-            break
-          }
-        }
-      }
-    })
+    await fieldFillerQueue.enqueue(() => this.fillChoiceInputs())
   }
 }
 

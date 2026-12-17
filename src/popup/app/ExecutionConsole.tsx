@@ -34,7 +34,12 @@ export function ExecutionConsole() {
       setEvents([])
     } catch { setStatus('Could not clear logs. Refresh the application page.') }
   }
+  const guesses = [...new Set(events.map(event => event.reviewField).filter(Boolean))]
   return <Box sx={{ my: 2 }}>
+    {guesses.length > 0 && <Box sx={{ bgcolor: '#fff4df', color: '#633e00', p: 1.5, mb: 1, borderRadius: 1, maxHeight: 140, overflow: 'auto' }}>
+      <Typography variant="subtitle2">Review AI guesses ({guesses.length})</Typography>
+      {guesses.map(field => <Typography variant="body2" key={field} sx={{ overflowWrap: 'anywhere' }}>{field}</Typography>)}
+    </Box>}
     <Stack direction="row" alignItems="center" justifyContent="space-between">
       <Typography variant="h6">Execution console</Typography>
       <Stack direction="row">

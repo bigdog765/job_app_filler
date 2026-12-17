@@ -10,6 +10,16 @@ export abstract class GreenhouseReactBaseInput<
   }
   abstract get labelElement(): HTMLElement
 
+  protected get availableChoices() {
+    const choices = this.menuOptions.map(el => el.textContent.trim()).filter(Boolean)
+    return choices.length ? choices : super.availableChoices
+  }
+
+  protected get menuOptions() {
+    return Array.from(this.element.querySelectorAll<HTMLElement>('[class^="select__option"]'))
+      .filter(el => !el.matches('[aria-disabled="true"], [hidden], .select__option--is-disabled'))
+  }
+
   sectionElement(): HTMLElement {
     return getElement(
       this.element,

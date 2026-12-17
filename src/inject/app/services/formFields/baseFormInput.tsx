@@ -148,19 +148,46 @@ export abstract class BaseFormInput<AnswerType> {
     return ''
   }
 
-  public get path(): FieldPath {
-    // Only options already rendered for this control; never scrape the page.
+  protected get choiceInputs() {
+    return Array.from(this.element.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]'))
+      .filter(input => !input.matches(':disabled, [aria-disabled="true"]'))
+      .map(input => ({
+        input,
+        label: (input.labels?.[0] || input.closest('[role="cell"], .checkbox__wrapper')?.querySelector('label')
+          || input.parentElement?.querySelector('label'))?.textContent?.trim(),
+      })).filter(choice => !!choice.label)
+  }
+
+  protected async fillChoiceInputs() {
+    const answers = await this.answer()
+    const values = answers.flatMap(answer => answer.answer)
+    if (!values.length || this.hasExistingValue || !this.element.isConnected) return
+    const normalize = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase()
+    const choices = this.choiceInputs
+    const targets = values.map(value => choices.filter(c => normalize(c.label) === normalize(value)))
+    if (targets.some(matches => matches.length !== 1)) return
+    for (const [target] of targets) {
+      if (!target.input.isConnected || target.input.disabled) return
+      if (!target.input.checked) target.input.click()
+    }
+  }
+
+  protected get availableChoices(): string[] {
     const select = this.element.querySelector('select')
-    const choices = select
-      ? Array.from(select.options).filter(o => !o.disabled && o.value).map(o => o.textContent?.trim()).filter(Boolean)
-      : Array.from(this.element.querySelectorAll<HTMLInputElement>('input[type="radio"]'))
-        .map(o => o.labels?.[0]?.textContent?.trim()).filter(Boolean)
+    if (select) return Array.from(select.options).filter(o => !o.matches(':disabled, [aria-disabled="true"]') && o.value)
+      .map(o => o.textContent?.trim()).filter(Boolean)
+    if (this.fieldType === 'MultiCheckbox' || this.fieldType === 'BooleanRadio') return this.choiceInputs.map(c => c.label)
+    return []
+  }
+
+  public get path(): FieldPath {
+    const choices = this.availableChoices
     return {
       page: this.page,
       section: this.section,
-      fieldType: this.fieldType,
+      fieldType: this.element.querySelector('select[multiple]') ? 'MultiCheckbox' : this.fieldType,
       fieldName: this.fieldName,
-      ...(choices.length ? { choices } : {}),
+      ...(choices.length && choices.length <= 200 && choices.every(c => c.length <= 500) ? { choices } : {}),
     }
   }
 
@@ -209,7 +236,7 @@ export abstract class BaseFormInput<AnswerType> {
   }
 
   public get hasExistingValue(): boolean {
-    if (this.element.querySelector('input[type="radio"]:checked')) return true
+    if (this.element.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked, input[aria-checked="true"]')) return true
     const select = this.element.querySelector('select')
     if (select) return !!select.value
     const populated = (value: any): boolean => Array.isArray(value) ? value.some(populated)

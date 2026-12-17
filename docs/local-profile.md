@@ -63,12 +63,24 @@ Checks: `npm test`, `npx tsc --noEmit`, and a one-time production build.
 
 ## OpenAI fallback
 
-When local exact and bounded semantic lookup find no match, the extension asks
-GPT-4.1 mini to select an existing profile question. It then retrieves that
-entry's original saved answer locally. The model cannot create or rewrite answers.
-Ambiguous local matches do not go to AI. A model refusal, uncertainty, invalid ID,
-timeout, incompatible option, or unavailable service leaves the field unchanged.
-AI matching is probabilistic; review filled fields before submitting yourself.
+When neither an exact alias nor a local synonym matches, GPT-4.1 mini first
+tries to select an eligible profile question. The extension retrieves its saved
+answer locally. If no question fits, AI predicts an answer in the same request.
+This also works when no profile entries are compatible with the available choices.
+
+For a dropdown or radio group, AI selects one enabled option. For a checkbox
+group or multiselect it can select several. The extension validates each choice
+against the field before applying it. For text fields, AI can draft a response
+of up to 1,200 characters. The popup lists recent guesses under **Review AI guesses**.
+Guesses are applied automatically and never saved to your profile. Check them
+on the form before submitting, especially for questions about your abilities.
+
+Ambiguous local matches, invalid profiles, service errors, refusals, and invalid
+predictions leave the field unchanged. The extension skips guesses for signatures,
+consent, passwords, uploads, personal identifiers and employment or education
+records. For recognized demographic questions without a profile match, only an
+explicit non-disclosure option is eligible. Dates and single checkboxes still
+require a profile match.
 
 1. Set `OPENAI_API_KEY=...` in the git-ignored root `.env` file (or the server
    process environment). Never put it in the profile or extension source.
@@ -93,14 +105,15 @@ The service requires a generated `.openai-bridge-token`, shared only with the
 background bundle. If you remove/rotate that file, rebuild and reload the
 extension and restart the service. Do not distribute personal builds or tokens.
 
-The execution console distinguishes `ai` matches, `ai-uncertain`, `ai-disabled`,
+The execution console distinguishes `ai` profile matches, **AI best guess** warnings, `ai-uncertain`, `ai-disabled`,
 `ai-invalid-response`, and `ai-unavailable`. It also reports when fallback starts.
-Unrendered dropdown options are checked by the site adapter when the menu opens;
-the model does not invent alternative option wording. User edits during lookup
+Workday button dropdowns open before lookup to collect choices. Search-only
+controls without visible choices and menus with more than 200 choices still
+require a profile match. User edits during lookup
 discard the pending answer. No application is submitted automatically.
 
 The background worker deduplicates concurrent lookups and caches successful
-selections and nulls for 10 minutes (up to 200 entries), keyed by profile revision,
+selections, guesses, and nulls for 10 minutes (up to 200 entries), keyed by profile revision,
 field/candidates, model and prompt/service revision. Errors trigger a 10-second
 cooldown with no automatic retries. Restarting the service invalidates cached
 matches. Provider calls time out after 12 seconds; the page bridge allows 25 seconds.

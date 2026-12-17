@@ -12,6 +12,6 @@ export function AiStatus() {
       await chrome.runtime.sendMessage({ type: 'SET_AI_ENABLED', enabled }); await refresh()
     }} />} />
     <Typography variant="body2">{status.ready ? `Ready · ${status.model}. ${status.message}` : status.message}</Typography>
-    <Typography variant="caption">Sends question labels to OpenAI. Saved answer values stay local. OpenAI API usage is billed separately.</Typography>
+    <Typography variant="caption">AI can choose options or draft text when no saved answer fits. Review guesses before submitting. Question labels and options go to OpenAI. Saved values stay local. API usage is billed separately.</Typography>
   </Box>
 }

@@ -11,7 +11,7 @@ import { EditableAnswer } from '../../../hooks/useEditableAnswerState'
  */
 export class Checkboxes extends GreenhouseBaseInput<any> {
   static XPATH = xpaths.MULTI_CHECKBOX
-  fieldType = 'SimpleDropdown'
+  fieldType = 'MultiCheckbox'
   public get answerValue() {
     return {
       ...super.answerValue,
@@ -64,20 +64,6 @@ export class Checkboxes extends GreenhouseBaseInput<any> {
   }
 
   async fill(): Promise<void> {
-    await fieldFillerQueue.enqueue(async () => {
-      const answers = await this.answer()
-      if (answers.length > 0) {
-        for (const answer of answers) {
-          const correctAnswerElement = getElements(
-            this.element,
-            `.//label`
-          ).find((el) => el.innerText.trim() === answer.answer[0].trim())
-          if (correctAnswerElement) {
-            correctAnswerElement.click()
-            break
-          }
-        }
-      }
-    })
+    await fieldFillerQueue.enqueue(() => this.fillChoiceInputs())
   }
 }
