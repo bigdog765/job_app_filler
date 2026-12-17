@@ -23,21 +23,23 @@ on tedious job sites such as workday, icims, etc.
 
 ## Quickstart
 
-Use Node 22 or newer. Install dependencies once with `npm install` and set
-`OPENAI_API_KEY` in the project's git-ignored `.env` file. Then run this from
-the project folder each time you use the extension.
+1. Install Node.js 22 or newer and run `npm install` in the project folder.
+2. Copy [profile.example.json](profile.example.json) to `profile.local.json` in
+   the same folder. If you already have a local profile, keep it. Edit only
+   `profile.local.json` so your answers stay out of Git.
+3. Fill in each `value` you want to use. Leave the rest blank. To add your own
+   question, copy an entry, give it a unique `id`, and update its `labels` and
+   `value`. You can also add alternate wording to an existing entry's `labels`.
+   See [profile setup](docs/local-profile.md) for supported answer formats.
+4. For AI matching, set `OPENAI_API_KEY` in the project's git-ignored `.env`
+   file. Local matching works without a key.
+5. Run `npm start` to build the extension and start the AI service. Keep the
+   terminal open while using AI. Ctrl+C stops both.
+6. Open `chrome://extensions` in Chrome, enable **Developer mode**, click
+   **Load unpacked**, and select the project's `dist` folder.
 
-```bash
-npm start
-```
-
-This starts the local AI service, builds the extension in **dist**, and watches
-for changes. Keep the terminal open while using AI. Ctrl+C stops both.
-If the key is missing, the extension still builds and local matching still works.
-
-Install the extension locally by going to your chrome extensions page by pasting **chrome://extensions/** in your address bar
-and clicking the **Load unpacked** button on the top left of the page, choosing the **dist**
-folder in the package and hitting ok.
+When you edit your local profile, wait for the watch build to finish, reload the
+extension in Chrome, and refresh the application page.
 
 ![how to load unpacked](https://github.com/berellevy/job_app_filler/blob/main/docs/load_unpacked.gif)
 

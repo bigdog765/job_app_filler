@@ -1,10 +1,2294 @@
 {
   "entries": [
-    { "id": "first-name", "labels": ["First Name", "Given Name"], "value": "" },
-    { "id": "last-name", "labels": ["Last Name", "Surname"], "value": "" },
-    { "id": "email", "labels": ["Email", "Email Address"], "value": "" },
-    { "id": "phone", "labels": ["Phone Number"], "value": "" },
-    { "id": "work-1-employer", "labels": ["Company", "Employer"], "sections": ["Work Experience 1"], "fieldTypes": ["TextInput"], "value": "" },
-    { "id": "work-1-start", "labels": ["From", "Start Date"], "sections": ["Work Experience 1"], "fieldTypes": ["MonthYear"], "value": null }
+    {
+      "id": "entry-001",
+      "group": "Work experience 1",
+      "labels": [
+        "Company",
+        "Company Name",
+        "Employer",
+        "Employer Name",
+        "Organization"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-002",
+      "group": "Work experience 1",
+      "labels": [
+        "Job Title",
+        "Title",
+        "Position",
+        "Position Title"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-003",
+      "group": "Work experience 1",
+      "labels": [
+        "Location",
+        "Job Location",
+        "Company Location",
+        "City, State"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-004",
+      "group": "Work experience 1",
+      "labels": [
+        "City",
+        "Town"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-005",
+      "group": "Work experience 1",
+      "labels": [
+        "State",
+        "Province",
+        "State/Province"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-006",
+      "group": "Work experience 1",
+      "labels": [
+        "Country",
+        "Country/Region"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-007",
+      "group": "Work experience 1",
+      "labels": [
+        "Role Description",
+        "Description",
+        "Job Description",
+        "Responsibilities",
+        "Duties",
+        "Duties and Responsibilities"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-008",
+      "group": "Work experience 1",
+      "labels": [
+        "I currently work here",
+        "I currently work here.",
+        "Currently employed",
+        "Current position",
+        "Present"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "fieldTypes": [
+        "SingleCheckbox"
+      ],
+      "value": null
+    },
+    {
+      "id": "entry-009",
+      "group": "Work experience 1",
+      "labels": [
+        "From",
+        "Start Date",
+        "Employment Start Date"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-010",
+      "group": "Work experience 1",
+      "labels": [
+        "From",
+        "Start Date",
+        "Employment Start Date"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-011",
+      "group": "Work experience 1",
+      "labels": [
+        "Start Year",
+        "From Year"
+      ],
+      "sections": [
+        "Work Experience 1",
+        "Employment 1",
+        "Work History 1",
+        "Experience 1"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-012",
+      "group": "Work experience 2",
+      "labels": [
+        "Company",
+        "Company Name",
+        "Employer",
+        "Employer Name",
+        "Organization"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-013",
+      "group": "Work experience 2",
+      "labels": [
+        "Job Title",
+        "Title",
+        "Position",
+        "Position Title"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-014",
+      "group": "Work experience 2",
+      "labels": [
+        "Location",
+        "Job Location",
+        "Company Location",
+        "City, State"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-015",
+      "group": "Work experience 2",
+      "labels": [
+        "City",
+        "Town"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-016",
+      "group": "Work experience 2",
+      "labels": [
+        "State",
+        "Province",
+        "State/Province"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-017",
+      "group": "Work experience 2",
+      "labels": [
+        "Country",
+        "Country/Region"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-018",
+      "group": "Work experience 2",
+      "labels": [
+        "Role Description",
+        "Description",
+        "Job Description",
+        "Responsibilities",
+        "Duties",
+        "Duties and Responsibilities"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-019",
+      "group": "Work experience 2",
+      "labels": [
+        "I currently work here",
+        "I currently work here.",
+        "Currently employed",
+        "Current position",
+        "Present"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "SingleCheckbox"
+      ],
+      "value": null
+    },
+    {
+      "id": "entry-020",
+      "group": "Work experience 2",
+      "labels": [
+        "From",
+        "Start Date",
+        "Employment Start Date"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-021",
+      "group": "Work experience 2",
+      "labels": [
+        "From",
+        "Start Date",
+        "Employment Start Date"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-022",
+      "group": "Work experience 2",
+      "labels": [
+        "Start Year",
+        "From Year"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-023",
+      "group": "Work experience 2",
+      "labels": [
+        "To",
+        "End Date",
+        "Employment End Date"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-024",
+      "group": "Work experience 2",
+      "labels": [
+        "To",
+        "End Date",
+        "Employment End Date"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-025",
+      "group": "Work experience 2",
+      "labels": [
+        "End Year",
+        "To Year"
+      ],
+      "sections": [
+        "Work Experience 2",
+        "Employment 2",
+        "Work History 2",
+        "Experience 2"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-026",
+      "group": "Work experience 3",
+      "labels": [
+        "Company",
+        "Company Name",
+        "Employer",
+        "Employer Name",
+        "Organization"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-027",
+      "group": "Work experience 3",
+      "labels": [
+        "Job Title",
+        "Title",
+        "Position",
+        "Position Title"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-028",
+      "group": "Work experience 3",
+      "labels": [
+        "Location",
+        "Job Location",
+        "Company Location",
+        "City, State"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-029",
+      "group": "Work experience 3",
+      "labels": [
+        "City",
+        "Town"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-030",
+      "group": "Work experience 3",
+      "labels": [
+        "State",
+        "Province",
+        "State/Province"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-031",
+      "group": "Work experience 3",
+      "labels": [
+        "Country",
+        "Country/Region"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-032",
+      "group": "Work experience 3",
+      "labels": [
+        "Role Description",
+        "Description",
+        "Job Description",
+        "Responsibilities",
+        "Duties",
+        "Duties and Responsibilities"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-033",
+      "group": "Work experience 3",
+      "labels": [
+        "I currently work here",
+        "I currently work here.",
+        "Currently employed",
+        "Current position",
+        "Present"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "SingleCheckbox"
+      ],
+      "value": null
+    },
+    {
+      "id": "entry-034",
+      "group": "Work experience 3",
+      "labels": [
+        "From",
+        "Start Date",
+        "Employment Start Date"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-035",
+      "group": "Work experience 3",
+      "labels": [
+        "From",
+        "Start Date",
+        "Employment Start Date"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-036",
+      "group": "Work experience 3",
+      "labels": [
+        "Start Year",
+        "From Year"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-037",
+      "group": "Work experience 3",
+      "labels": [
+        "To",
+        "End Date",
+        "Employment End Date"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-038",
+      "group": "Work experience 3",
+      "labels": [
+        "To",
+        "End Date",
+        "Employment End Date"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-039",
+      "group": "Work experience 3",
+      "labels": [
+        "End Year",
+        "To Year"
+      ],
+      "sections": [
+        "Work Experience 3",
+        "Employment 3",
+        "Work History 3",
+        "Experience 3"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-040",
+      "group": "Education 1",
+      "labels": [
+        "School",
+        "School Name",
+        "School or University",
+        "School or University Name",
+        "University",
+        "Institution",
+        "Institution Name"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-041",
+      "group": "Education 1",
+      "labels": [
+        "Degree",
+        "Degree Type",
+        "Degree Earned"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "SimpleDropdown"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-042",
+      "group": "Education 1",
+      "labels": [
+        "Degree",
+        "Degree Type",
+        "Degree Earned"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-043",
+      "group": "Education 1",
+      "labels": [
+        "Field of Study",
+        "Major",
+        "Discipline",
+        "Area of Study"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-044",
+      "group": "Education 1",
+      "labels": [
+        "GPA",
+        "Overall Result (GPA)",
+        "Cumulative GPA",
+        "Grade Point Average"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-045",
+      "group": "Education 1",
+      "labels": [
+        "City",
+        "Town"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-046",
+      "group": "Education 1",
+      "labels": [
+        "Location",
+        "School Location"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-047",
+      "group": "Education 1",
+      "labels": [
+        "State",
+        "Province",
+        "State/Province"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-048",
+      "group": "Education 1",
+      "labels": [
+        "Country",
+        "Country/Region"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-049",
+      "group": "Education 1",
+      "labels": [
+        "From",
+        "Start Date",
+        "Attendance Start Date"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-050",
+      "group": "Education 1",
+      "labels": [
+        "From",
+        "Start Date",
+        "Attendance Start Date"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-051",
+      "group": "Education 1",
+      "labels": [
+        "To",
+        "End Date",
+        "Graduation Date",
+        "Date Graduated"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "MonthYear"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-052",
+      "group": "Education 1",
+      "labels": [
+        "To",
+        "End Date",
+        "Graduation Date",
+        "Date Graduated"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-053",
+      "group": "Education 1",
+      "labels": [
+        "Start Year",
+        "From Year"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-054",
+      "group": "Education 1",
+      "labels": [
+        "End Year",
+        "To Year",
+        "Graduation Year",
+        "Year Graduated"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-055",
+      "group": "Education 1",
+      "labels": [
+        "Graduated",
+        "Did you graduate?",
+        "Have you graduated?"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "SingleCheckbox"
+      ],
+      "value": null
+    },
+    {
+      "id": "entry-056",
+      "group": "Education 1",
+      "labels": [
+        "Graduated",
+        "Did you graduate?",
+        "Have you graduated?"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-057",
+      "group": "Education 1",
+      "labels": [
+        "Activities",
+        "Activities and Societies",
+        "Extracurricular Activities"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-058",
+      "group": "Education 1",
+      "labels": [
+        "Honors",
+        "Honors and Awards",
+        "Academic Honors"
+      ],
+      "sections": [
+        "Education 1"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-059",
+      "group": "Contact",
+      "labels": [
+        "First Name",
+        "Given Name",
+        "Legal First Name"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details",
+        "Legal Name"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-060",
+      "group": "Contact",
+      "labels": [
+        "Last Name",
+        "Family Name",
+        "Surname",
+        "Legal Last Name"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details",
+        "Legal Name"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-061",
+      "group": "Contact",
+      "labels": [
+        "Full Name",
+        "Legal Name",
+        "Your Name"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details",
+        "Legal Name"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-062",
+      "group": "Contact",
+      "labels": [
+        "Preferred Name",
+        "Preferred First Name"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-063",
+      "group": "Contact",
+      "labels": [
+        "Email",
+        "Email Address",
+        "Your Email",
+        "E-mail"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-064",
+      "group": "Contact",
+      "labels": [
+        "Phone",
+        "Phone Number",
+        "Mobile Phone Number",
+        "Telephone",
+        "Contact Number"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-065",
+      "group": "Contact",
+      "labels": [
+        "Address Line 1",
+        "Street Address"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-066",
+      "group": "Contact",
+      "labels": [
+        "Address Line 2",
+        "Apartment, Suite, etc."
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-067",
+      "group": "Contact",
+      "labels": [
+        "City",
+        "Town"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-068",
+      "group": "Contact",
+      "labels": [
+        "State",
+        "Province",
+        "State/Province"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "enabled": true,
+      "value": ""
+    },
+    {
+      "id": "entry-069",
+      "group": "Contact",
+      "labels": [
+        "Postal Code",
+        "Zip Code",
+        "Zip/Postal Code"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-070",
+      "group": "Contact",
+      "labels": [
+        "Country",
+        "Country/Region"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-071",
+      "group": "Contact",
+      "labels": [
+        "Location",
+        "Current Location",
+        "City, State",
+        "Where are you located?"
+      ],
+      "sections": [
+        "",
+        "Personal Information",
+        "Contact Information",
+        "My Information",
+        "Address",
+        "Contact Details",
+        "Personal Details"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-072",
+      "group": "Links",
+      "labels": [
+        "LinkedIn",
+        "LinkedIn Profile",
+        "LinkedIn URL",
+        "LinkedIn Profile URL",
+        "Websites"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-073",
+      "group": "Links",
+      "labels": [
+        "Website",
+        "Personal Website",
+        "Portfolio",
+        "Portfolio URL",
+        "Website/Portfolio",
+        "Personal Website URL",
+        "URL",
+        "Websites 1"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-074",
+      "group": "Links",
+      "labels": [
+        "GitHub",
+        "GitHub URL",
+        "GitHub Profile",
+        "GitHub Profile URL"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-075",
+      "group": "Professional overview",
+      "labels": [
+        "Current Employer",
+        "Current Company",
+        "Current Company Name",
+        "Most Recent Employer"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-076",
+      "group": "Professional overview",
+      "labels": [
+        "Current Job Title",
+        "Current Title",
+        "Most Recent Job Title"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-077",
+      "group": "Professional overview",
+      "labels": [
+        "Professional Headline",
+        "Headline"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-078",
+      "group": "Professional overview",
+      "labels": [
+        "Professional Summary",
+        "Summary",
+        "About Me",
+        "Tell us about yourself"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-079",
+      "group": "Skills",
+      "labels": [
+        "Skills",
+        "Technical Skills",
+        "Skills Summary",
+        "Relevant Skills"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-080",
+      "group": "Skills",
+      "labels": [
+        "Programming Languages",
+        "Languages and Technologies"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-081",
+      "group": "Skills",
+      "labels": [
+        "Cloud Platforms and Databases",
+        "Cloud and Database Skills"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-082",
+      "group": "Skills",
+      "labels": [
+        "Data and Analytics Skills",
+        "Analytics Tools"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-083",
+      "group": "Education overview",
+      "labels": [
+        "University",
+        "School",
+        "School Name",
+        "School or University",
+        "College",
+        "Institution"
+      ],
+      "sections": [
+        ""
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-084",
+      "group": "Education overview",
+      "labels": [
+        "Highest Degree",
+        "Highest Degree Earned",
+        "Highest Level of Education"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-085",
+      "group": "Education overview",
+      "labels": [
+        "Highest Degree",
+        "Highest Degree Earned",
+        "Highest Level of Education"
+      ],
+      "fieldTypes": [
+        "SimpleDropdown"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-086",
+      "group": "Education overview",
+      "labels": [
+        "Major",
+        "Field of Study",
+        "Discipline"
+      ],
+      "sections": [
+        ""
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-087",
+      "group": "Education overview",
+      "labels": [
+        "GPA",
+        "Cumulative GPA"
+      ],
+      "sections": [
+        ""
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-088",
+      "group": "Education overview",
+      "labels": [
+        "Graduation Year",
+        "Year Graduated"
+      ],
+      "sections": [
+        ""
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "Year",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-089",
+      "group": "Awards and activities",
+      "labels": [
+        "Awards",
+        "Honors and Awards",
+        "Honours and Awards"
+      ],
+      "sections": [
+        ""
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-090",
+      "group": "Awards and activities",
+      "labels": [
+        "Organizations",
+        "Memberships",
+        "Professional Memberships",
+        "Clubs and Organizations"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-091",
+      "group": "Awards and activities",
+      "labels": [
+        "Volunteer Experience",
+        "Volunteering",
+        "Community Involvement",
+        "Community Service"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-092",
+      "group": "Common application questions - Eligibility",
+      "questionNumber": 1,
+      "question": "Are you legally authorized to work in the United States?",
+      "labels": [
+        "Are you legally authorized to work in the United States?",
+        "Are you authorized to work in the United States?",
+        "Are you legally authorized to work in the U.S.?",
+        "US Work Authorization"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-093",
+      "group": "Common application questions - Eligibility",
+      "questionNumber": 2,
+      "question": "Do you currently require sponsorship for employment visa status?",
+      "labels": [
+        "Do you currently require sponsorship for employment visa status?",
+        "Do you require visa sponsorship at this time?",
+        "Current Visa Sponsorship Requirement"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-094",
+      "group": "Common application questions - Eligibility",
+      "questionNumber": 3,
+      "question": "Will you require sponsorship for employment visa status in the future?",
+      "labels": [
+        "Will you require sponsorship for employment visa status in the future?",
+        "Will you require visa sponsorship in the future?",
+        "Future Visa Sponsorship Requirement"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-095",
+      "group": "Common application questions - Eligibility",
+      "questionNumber": 4,
+      "question": "Will you now or in the future require sponsorship for employment visa status?",
+      "labels": [
+        "Will you now or in the future require sponsorship for employment visa status?",
+        "Do you now or in the future require visa sponsorship?",
+        "Will you now or in the future require sponsorship to work in the United States?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-096",
+      "group": "Common application questions - Eligibility",
+      "questionNumber": 5,
+      "question": "Are you at least 18 years of age?",
+      "labels": [
+        "Are you at least 18 years of age?",
+        "Are you 18 years of age or older?",
+        "Are you at least 18 years old?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-097",
+      "group": "Common application questions - Availability",
+      "questionNumber": 6,
+      "question": "When would you be available to start employment?",
+      "labels": [
+        "When would you be available to start employment?",
+        "Earliest Available Start Date",
+        "Available Start Date",
+        "When can you start?",
+        "When are you available to start?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-098",
+      "group": "Common application questions - Availability",
+      "questionNumber": 7,
+      "question": "What is your notice period?",
+      "labels": [
+        "What is your notice period?",
+        "Notice Period",
+        "Required Notice Period",
+        "How much notice do you need to give your current employer?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-099",
+      "group": "Common application questions - Compensation",
+      "questionNumber": 8,
+      "question": "What are your annual base salary expectations?",
+      "labels": [
+        "What are your annual base salary expectations?",
+        "Desired Annual Salary",
+        "Expected Annual Base Salary",
+        "Annual Base Salary Expectations"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-100",
+      "group": "Common application questions - Compensation",
+      "questionNumber": 9,
+      "question": "What are your total compensation expectations?",
+      "labels": [
+        "What are your total compensation expectations?",
+        "Expected Total Compensation",
+        "Desired Total Compensation",
+        "Total Compensation Expectations"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-101",
+      "group": "Common application questions - Compensation",
+      "questionNumber": 10,
+      "question": "What is your desired hourly rate?",
+      "labels": [
+        "What is your desired hourly rate?",
+        "Desired Hourly Rate",
+        "Expected Hourly Rate",
+        "Hourly Rate Expectations"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-102",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 11,
+      "question": "Are you willing to relocate?",
+      "labels": [
+        "Are you willing to relocate?",
+        "Willing to Relocate",
+        "Would you be willing to relocate for this position?",
+        "Are you open to relocation?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-103",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 12,
+      "question": "Are you willing to travel for work?",
+      "labels": [
+        "Are you willing to travel for work?",
+        "Willingness to Travel",
+        "Are you willing to travel?",
+        "Would you be willing to travel for this role?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-104",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 13,
+      "question": "What percentage of time are you willing to travel?",
+      "labels": [
+        "What percentage of time are you willing to travel?",
+        "Travel Percentage",
+        "Maximum Travel Percentage",
+        "How much travel are you willing to undertake?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-105",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 14,
+      "question": "What is your preferred work arrangement?",
+      "labels": [
+        "What is your preferred work arrangement?",
+        "Preferred Work Arrangement",
+        "Work Location Preference",
+        "Do you prefer remote, hybrid, or onsite work?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-106",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 15,
+      "question": "Are you willing to work onsite?",
+      "labels": [
+        "Are you willing to work onsite?",
+        "Are you willing to work on-site?",
+        "Are you comfortable working onsite?",
+        "Willing to Work Onsite"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-107",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 16,
+      "question": "Are you willing to work a hybrid schedule?",
+      "labels": [
+        "Are you willing to work a hybrid schedule?",
+        "Are you comfortable with a hybrid work schedule?",
+        "Willing to Work Hybrid",
+        "Are you open to hybrid work?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-108",
+      "group": "Common application questions - Work preferences",
+      "questionNumber": 17,
+      "question": "What type of employment are you seeking?",
+      "labels": [
+        "What type of employment are you seeking?",
+        "Preferred Employment Type",
+        "Employment Type Preference",
+        "What is your preferred employment type?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-109",
+      "group": "Common application questions - Availability",
+      "questionNumber": 18,
+      "question": "What days and hours are you available to work?",
+      "labels": [
+        "What days and hours are you available to work?",
+        "Work Schedule Availability",
+        "What is your availability to work?",
+        "Available Work Hours"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-110",
+      "group": "Common application questions - Availability",
+      "questionNumber": 19,
+      "question": "When are you available for an interview?",
+      "labels": [
+        "When are you available for an interview?",
+        "Interview Availability",
+        "Please provide your availability for an interview",
+        "What is your interview availability?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-111",
+      "group": "Common application questions - Application details",
+      "questionNumber": 20,
+      "question": "How did you hear about this opportunity?",
+      "labels": [
+        "How did you hear about this opportunity?",
+        "How did you hear about us?",
+        "How did you hear about this position?",
+        "How did you find this job?",
+        "Application Source",
+        "How did you first learn about X as an employer?",
+        "How did you first learn about Affirm as an employer?",
+        "How did you first learn about this company as an employer?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "enabled": true,
+      "value": ""
+    },
+    {
+      "id": "entry-112",
+      "group": "Common application questions - Application details",
+      "questionNumber": 21,
+      "question": "Who referred you to this position?",
+      "labels": [
+        "Who referred you to this position?",
+        "Employee Referral Name",
+        "Name of Employee Who Referred You",
+        "Referral Name"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-113",
+      "group": "Common application questions - Application details",
+      "questionNumber": 22,
+      "question": "Have you previously worked for our company?",
+      "labels": [
+        "Have you previously worked for our company?",
+        "Have you ever been employed by our company?",
+        "Have you worked for us before?",
+        "Previous Employment With Our Company",
+        "Have you previously been employed at X?",
+        "Have you previously been employed at Affirm for any length of time?",
+        "Have you previously been employed at this company?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "enabled": true,
+      "value": ""
+    },
+    {
+      "id": "entry-114",
+      "group": "Common application questions - Experience",
+      "questionNumber": 23,
+      "question": "How many years of professional experience do you have?",
+      "labels": [
+        "How many years of professional experience do you have?",
+        "Total Years of Professional Experience",
+        "Years of Professional Experience",
+        "Total Years of Work Experience"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-115",
+      "group": "Common application questions - Experience",
+      "questionNumber": 24,
+      "question": "How many years of relevant experience do you have?",
+      "labels": [
+        "How many years of relevant experience do you have?",
+        "Years of Relevant Experience",
+        "Relevant Experience in Years",
+        "How many years of experience do you have in a similar role?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-116",
+      "group": "Common application questions - Motivation",
+      "questionNumber": 25,
+      "question": "Why are you looking for a new opportunity?",
+      "labels": [
+        "Why are you looking for a new opportunity?",
+        "Why are you seeking a new role?",
+        "Reason for Seeking a New Position",
+        "Why are you considering leaving your current position?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-117",
+      "group": "Common application questions - Motivation",
+      "questionNumber": 26,
+      "question": "Why do you want to work for our company?",
+      "labels": [
+        "Why do you want to work for our company?",
+        "Why are you interested in our company?",
+        "Why do you want to join our company?",
+        "What interests you about our company?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-118",
+      "group": "Common application questions - Motivation",
+      "questionNumber": 27,
+      "question": "Why are you interested in this role?",
+      "labels": [
+        "Why are you interested in this role?",
+        "Why are you interested in this position?",
+        "What interests you about this opportunity?",
+        "Why did you apply for this position?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-119",
+      "group": "Common application questions - Motivation",
+      "questionNumber": 28,
+      "question": "Why are you a good fit for this position?",
+      "labels": [
+        "Why are you a good fit for this position?",
+        "What makes you a good fit for this role?",
+        "Why should we hire you?",
+        "What makes you a strong candidate for this position?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-120",
+      "group": "Common application questions - Experience",
+      "questionNumber": 29,
+      "question": "What professional achievement are you most proud of?",
+      "labels": [
+        "What professional achievement are you most proud of?",
+        "Describe your greatest professional achievement",
+        "Tell us about an accomplishment you are proud of",
+        "What is your greatest professional accomplishment?"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-121",
+      "group": "Common application questions - Additional information",
+      "questionNumber": 30,
+      "question": "Is there anything else you would like us to know?",
+      "labels": [
+        "Is there anything else you would like us to know?",
+        "Additional Information",
+        "Additional Comments",
+        "Anything else you would like to share?",
+        "Please provide any additional information"
+      ],
+      "fieldTypes": [
+        "TextInput"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-122",
+      "group": "Common application questions - Voluntary self-identification",
+      "questionNumber": 31,
+      "question": "What is your veteran status?",
+      "labels": [
+        "What is your veteran status?",
+        "Veteran Status",
+        "Protected Veteran Status",
+        "What is your protected veteran status?",
+        "Are you a protected veteran?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown",
+        "BooleanRadio"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-123",
+      "group": "Common application questions - Voluntary self-identification",
+      "questionNumber": 32,
+      "question": "What is your gender?",
+      "labels": [
+        "What is your gender?",
+        "Gender",
+        "Gender Identity",
+        "What is your gender identity?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown",
+        "BooleanRadio"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-124",
+      "group": "Common application questions - Voluntary self-identification",
+      "questionNumber": 33,
+      "question": "What is your race or ethnicity?",
+      "labels": [
+        "What is your race or ethnicity?",
+        "Race/Ethnicity",
+        "Race / Ethnicity",
+        "Race and Ethnicity",
+        "Race or Ethnicity",
+        "What is your race/ethnicity?"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown",
+        "BooleanRadio",
+        "MultiSelect",
+        "MultiCheckbox"
+      ],
+      "value": []
+    },
+    {
+      "id": "entry-125",
+      "group": "Common application questions - Voluntary self-identification",
+      "questionNumber": 34,
+      "question": "What pronouns do you use?",
+      "labels": [
+        "What pronouns do you use?",
+        "Pronouns",
+        "Preferred Pronouns",
+        "What are your pronouns?",
+        "Please share your pronouns"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown",
+        "BooleanRadio"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-126",
+      "group": "Common application questions - Eligibility",
+      "questionNumber": 35,
+      "question": "Are you a United States citizen?",
+      "labels": [
+        "Are you a United States citizen?",
+        "Are you a U.S. citizen?",
+        "Are you a US citizen?",
+        "Are you a citizen of the United States?",
+        "US Citizenship",
+        "U.S. Citizenship"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown",
+        "BooleanRadio"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-127",
+      "labels": [
+        "Are you Hispanic/Latino?",
+        "Are you Hispanic or Latino?",
+        "Hispanic/Latino"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "BooleanRadio",
+        "SimpleDropdown"
+      ],
+      "enabled": true,
+      "value": ""
+    },
+    {
+      "id": "entry-128",
+      "labels": [
+        "Which U.S. State or Canadian Province do you reside in?",
+        "State or province of residence",
+        "Current state of residence"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "enabled": true,
+      "value": ""
+    },
+    {
+      "id": "entry-129",
+      "labels": [
+        "Country Code",
+        "Phone Country Code",
+        "Phone country calling code",
+        "Country Phone Code",
+        "International Dialing Code",
+        "Dialing Code"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "enabled": true,
+      "value": ""
+    },
+    {
+      "id": "entry-130",
+      "labels": [
+        "How did you hear about this job?"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-131",
+      "labels": [
+        "First location preference"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-132",
+      "labels": [
+        "First location % weight"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-133",
+      "labels": [
+        "Second location preference"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-134",
+      "labels": [
+        "Second location % weight"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-135",
+      "labels": [
+        "Location comments"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-136",
+      "labels": [
+        "Are you currently a resident of New York City?"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-137",
+      "labels": [
+        "Are you applying to a position that will be located in New York City?"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-138",
+      "labels": [
+        "To the best of your knowledge, are you eligible for a security clearance?"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-139",
+      "labels": [
+        "Do you currently hold a security clearance?"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-140",
+      "labels": [
+        "Level of clearance held"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-141",
+      "labels": [
+        "Please indicate your minimum salary expectations"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-142",
+      "labels": [
+        "What level of US Government Clearance do you currently hold?"
+      ],
+      "value": ""
+    },
+    {
+      "id": "entry-143",
+      "labels": [
+        "Phone Device Type",
+        "Device Type",
+        "Phone Type"
+      ],
+      "fieldTypes": [
+        "TextInput",
+        "SimpleDropdown"
+      ],
+      "value": ""
+    }
   ]
 }
