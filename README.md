@@ -1,4 +1,4 @@
-# Job App Filler 2.1.2
+# Job App Filler 2.1.4
 
 See the [architecture diagram](docs/architecture.md) for build-time profile
 loading, browser contexts, autofill adapters, and the local AI service.

@@ -117,7 +117,8 @@ test('OpenAI request uses strict structured output and never trusts refusals, in
   const result = await matchProfile(data, { apiKey: 'secret', fetchImpl: async (_, options) => {
     const body = JSON.parse(options.body)
     assert.equal(body.store, false); assert.equal(body.text.format.strict, true)
-    assert.equal(body.model, 'gpt-4.1-mini')
+    assert.equal(body.model, 'gpt-6-luna')
+    assert.deepEqual(body.reasoning, { effort: 'none' })
     assert.match(body.instructions, /negation/); assert.match(instructions, /now OR future/)
     assert.equal(options.headers.Authorization, 'Bearer secret')
     return response(good)

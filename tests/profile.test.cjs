@@ -16,6 +16,18 @@ test('exact aliases normalize markers; semantic matching is whole-phrase only', 
     assert.equal(match([entry()], field({ fieldName })).status, 'unmatched')
   }
 })
+test('contractor aliases substitute only the employer and defer to explicitly named companies', () => {
+  const prefix = 'Are you currently working, or have you worked, as third party labor or an independent contractor to '
+  const generic = entry({ id: 'contractor', labels: [prefix + '{company}?'], value: 'No' })
+  const question = fieldName => field({ fieldName, fieldType: 'BooleanRadio', choices: ['Yes', 'No'] })
+  const specific = entry({ id: 'specific', labels: [prefix + 'Example Co.'], value: 'Yes' })
+  assert.equal(match([generic], question(prefix + 'Example Co.?*')).value, 'No')
+  assert.equal(match([generic, specific], question(prefix + 'Example Co.?')).value, 'Yes')
+  for (const label of [prefix + 'Example or its clients?', prefix + 'Example within the last year?',
+    prefix.replace('you', 'your relatives') + 'Example?', 'Are you an independent contractor to Example?']) {
+    assert.equal(match([generic], question(label)).status, 'unmatched')
+  }
+})
 test('exact matches beat synonyms; ambiguity never depends on array order', () => {
   const other = entry({ id: 'other', labels: ['Given Name'], value: 'Grace' })
   assert.equal(match([other, entry()]).entryId, 'given-name')
@@ -56,6 +68,18 @@ test('value shapes and field type restrictions are enforced', () => {
   assert.equal(match([entry({ value: ['Ada'] })]).status, 'unmatched')
   assert.equal(match([entry({ fieldTypes: ['SimpleDropdown'] })]).status, 'unmatched')
   assert.equal(match([entry({ fieldTypes: ['FutureUnsupportedType'] })]).status, 'unmatched')
+})
+test('factual certification and agreement questions require explicit matches and never infer assent', async () => {
+  const labels = ['Do you currently hold the required certification?', 'Are you subject to a non-competition agreement?']
+  const blocked = ['I accept the agreement', 'Do you currently hold a certification and agree to these terms?',
+    'Are you subject to an agreement and willing to sign it?', 'Certification of accuracy']
+  const profile = validateProfile({ entries: [entry({ labels: [...labels, ...blocked], value: 'Yes' })] })
+  const resolve = fallback.createAnswerResolver(profile, () => assert.fail('Unexpected AI request'))
+  const question = fieldName => field({ fieldName, fieldType: 'BooleanRadio', choices: ['Yes', 'No'] })
+  for (const label of labels) assert.equal((await resolve(question(label + '*'))).matchType, 'exact')
+  for (const label of [...blocked, 'Do you hold a different certification?', 'Are you subject to another agreement?']) {
+    assert.equal((await resolve(question(label))).reason, 'unsupported')
+  }
 })
 test('unsupported and invalid requests return explicit no-match', () => {
   for (const fieldType of ['PasswordInput', 'SingleFileUpload', 'MonthDayYear', 'unknown']) assert.equal(match([entry()], field({ fieldType })).reason, 'unsupported')

@@ -63,6 +63,15 @@ const meanings = [
   ['school', 'school name', 'university', 'university name'],
 ]
 const meaning = (label: string) => meanings.findIndex(group => group.includes(normalize(label)))
+
+// Only substitute a trailing employer in contractor questions. Keep the full
+// question prefix so changes to the subject or time frame cannot match.
+function contractorTemplate(label: string): string | undefined {
+  const match = /^(.*\bindependent contractor (?:to|for|with) )([a-z0-9][a-z0-9&.'’-]*(?: [a-z0-9&.'’-]+){0,7})$/.exec(label)
+  if (!match || /\b(or|if|not|never|except|within|during|since|before|after|but|who|without)\b/.test(match[2])) return
+  return match[1] + '{company}'
+}
+
 function sectionKey(section: string): string {
   return normalize(section).replace(/^(employment history|employment|work history)(?=\s|$)/, 'work experience')
     .replace(/^education history(?=\s|$)/, 'education')
@@ -105,11 +114,19 @@ export function resolveProfile(profile: Profile, path: FieldPath): Resolution {
   if (!path || typeof path.fieldName !== 'string' || !path.fieldName.trim() || path.fieldName.length > 2000 || typeof path.section !== 'string' || path.section.length > 300 || typeof path.fieldType !== 'string' ||
     (path.choices !== undefined && (!strings(path.choices) || path.choices.length > 200 || path.choices.some(c => c.length > 500)))) return none('invalid-field')
   const label = normalize(path.fieldName)
-  if (!fieldTypes.includes(path.fieldType) || /\b(consent|agree|agreement|acknowledge|attest|certify|certification|signature|password|upload)\b/.test(label)) return none('unsupported')
+  if (!fieldTypes.includes(path.fieldType) || /\b(consent|agree|acknowledge|attest|certify|signature|password|upload)\b/.test(label)) return none('unsupported')
   const candidates = eligibleEntries(profile, path)
   const exact = candidates.filter(entry => entry.labels.some(l => normalize(l) === label))
+  // These nouns can describe a fact or a request for assent. Only allow
+  // explicitly saved factual questions, never AI fallback for either noun.
+  if (/\b(agreement|certification)\b/.test(label)) {
+    const factual = /^(do you (currently )?hold\b|are you (currently )?subject to\b)/.test(label)
+    if (!factual || !exact.length || /\b(accept|sign|confirm|authorize|declare)\b/.test(label)) return none('unsupported')
+  }
   const semantic = meaning(label)
-  const matches = exact.length ? exact : candidates.filter(entry => semantic >= 0 && entry.labels.some(l => meaning(l) === semantic))
+  const template = contractorTemplate(label)
+  const matches = exact.length ? exact : candidates.filter(entry => entry.labels.some(l =>
+    (semantic >= 0 && meaning(l) === semantic) || (template && normalize(l) === template)))
   if (!matches.length) return none('no-match')
   if (matches.length !== 1) return none('ambiguous')
   return { status: 'matched', entryId: matches[0].id, value: adaptValue(matches[0].value, path.fieldType), matchType: exact.length ? 'exact' : 'semantic' }

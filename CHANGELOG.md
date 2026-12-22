@@ -1,6 +1,14 @@
 # Change Log
 All significant changes to this project will be documented in this file.
 
+## [2.1.4] - 2026-12-22
+
+- Switch the optional AI matcher to GPT-6 Luna with reasoning effort set to `none`.
+- Support a trailing `{company}` in contractor questions ending in "independent
+  contractor to", "for", or "with" followed by the employer. Exact labels take priority.
+- Allow explicitly saved answers to factual questions about holding a certification
+  or being subject to an agreement. These questions require an exact label match.
+
 ## [2.1.2] - 2024-12-10
 
 ### Added
